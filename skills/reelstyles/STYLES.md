@@ -137,7 +137,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `sketch-to-color` | Sketch to Color | Painterly | 9:16, 1:1 |
 | `ball-ring` | Ball ring | Satisfying | 9:16 |
 | `voxel-duo` | Voxel Duo | 3D & cutaway | 9:16 |
-| `puppet-stage` | Puppet stage | Cartoon | 16:9 |
+| `puppet-stage` | Puppet stage | Cartoon | 16:9, 9:16 |
 | `chalkboard` | Chalkboard | Motion graphics | 16:9 |
 | `domino-run` | Domino run | Code art | 16:9 |
 | `crime-city` | Crime City | Retro & internet | 9:16 |
