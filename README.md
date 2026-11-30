@@ -1,8 +1,8 @@
-# ReelStyles Free 2026.11.29
+# ReelStyles Free 2026.11.30
 
-9 video styles for Claude Code and other coding agents. You pick a style, give your agent a topic, and it animates the film in code and renders an MP4 on your computer.
+10 video styles for Claude Code and other coding agents. You pick a style, give your agent a topic, and it animates the film in code and renders an MP4 on your computer.
 
-This repo holds the 9 free ones; you can watch all 130 on [reelstyles.com](https://reelstyles.com/?utm_source=github-free). Each clip below was made with its kit. All 9 kits are complete and MIT licensed, so you can use them in paid work too.
+This repo holds the 10 free ones; you can watch all 130 on [reelstyles.com](https://reelstyles.com/?utm_source=github-free). Each clip below was made with its kit. All 10 kits are complete and MIT licensed, so you can use them in paid work too.
 
 [<img src="previews/dark-keynote.webp" alt="Dark Keynote" width="400">](https://reelstyles.com/style/dark-keynote)
 [<img src="previews/whiteboard.webp" alt="Whiteboard explainer" width="400">](https://reelstyles.com/style/whiteboard)
@@ -13,6 +13,7 @@ This repo holds the 9 free ones; you can watch all 130 on [reelstyles.com](https
 [<img src="previews/comic-panels.webp" alt="Pop comic panels" width="400">](https://reelstyles.com/style/comic-panels)
 [<img src="previews/midcentury-toon.webp" alt="Mid-century cartoon" width="400">](https://reelstyles.com/style/midcentury-toon)
 [<img src="previews/text-story.webp" alt="Chat text story" width="400">](https://reelstyles.com/style/text-story)
+[<img src="previews/cel-anime-80s.webp" alt="Cel anime 80s" width="400">](https://reelstyles.com/style/cel-anime-80s)
 
 To try it in Claude Code, run the two /plugin lines below and ask for "a 20 s video about coffee in the whiteboard style". The first video takes about 20 minutes, setup included. After that a short video renders in a few minutes.
 

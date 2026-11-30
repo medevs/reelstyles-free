@@ -1,4 +1,4 @@
-# Styles (9)
+# Styles (10)
 
 Kit folder: `kits/<id>/`. Aspects = the frame sizes the kit is tested in. Best for = format ids from `formats.json`.
 
@@ -13,8 +13,9 @@ Kit folder: `kits/<id>/`. Aspects = the frame sizes the kit is tested in. Best f
 | `comic-panels` | Pop comic panels | Paper & print | 16:9, 9:16 | money-disaster, animated-movie |
 | `midcentury-toon` | Mid-century cartoon | Cartoon | 16:9, 9:16 | easy-actually, money-disaster |
 | `text-story` | Chat text story | Motion graphics | 16:9, 9:16 | money-disaster, pain-word-silent |
+| `cel-anime-80s` | Cel anime 80s | Cartoon | 16:9, 9:16 | animated-movie, pain-word-silent |
 
-## Not in this tier (121)
+## Not in this tier (120)
 
 These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_source=free-kit
 
@@ -39,7 +40,6 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `stained-glass` | Stained glass | Paper & print | 16:9 |
 | `art-deco` | Gilt | Paper & print | 16:9 |
 | `vox-collage` | Vox collage | Paper & print | 16:9, 9:16 |
-| `cel-anime-80s` | Cel anime 80s | Cartoon | 16:9, 9:16 |
 | `handdraw-story` | Handdraw story | Cartoon | 16:9 |
 | `blueprint` | Blueprint | Motion graphics | 16:9 |
 | `sketch-explainer` | Sketch Explainer | Motion graphics | 16:9 |
