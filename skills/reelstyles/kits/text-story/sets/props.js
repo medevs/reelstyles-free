@@ -100,3 +100,37 @@ PROPS.frame = ({ x = 0, y = -500, w = 300, h = 220, color = '#2a2433' } = {}) =>
   detail: (c, g) => { const ix = -w / 2 + 18, iy = -h + 18, iw = w - 36, ih = h - 36; const sk = c.createLinearGradient(0, iy, 0, iy + ih);
     sk.addColorStop(0, rgb(LOOK.tone('#f0b27a', g, 0.3))); sk.addColorStop(1, rgb(LOOK.tone('#f6e3c4', g, 0.3))); c.fillStyle = sk; c.fillRect(ix, iy, iw, ih);
     c.fillStyle = rgb(LOOK.tone('#5a6a8a', g, 0.3)); c.beginPath(); c.moveTo(ix, iy + ih); c.lineTo(ix + iw * 0.35, iy + ih * 0.35); c.lineTo(ix + iw * 0.6, iy + ih * 0.7); c.lineTo(ix + iw * 0.8, iy + ih * 0.5); c.lineTo(ix + iw, iy + ih); c.fill(); } });
+// front door on the back wall (layer back), bottom on the floor. open 0-1: the door stands ajar, light from the stairwell in the gap
+PROPS.door = ({ x = 0, y = 0, w = 340, h = 800, color = '#6a4a3a', open = 0, flip = false } = {}) => { const m = flip ? -1 : 1;
+  return { id: 'door', x, y, w: w + 60, h: h + 30, layer: 'back', color, sink: 0.3, shadow: false,
+  path: () => _P((p) => { p.rect(-w / 2 - 30, -h - 30, w + 60, 30); p.rect(-w / 2 - 30, -h, 30, h); p.rect(w / 2, -h, 30, h); p.rect(-w / 2 + open * w * 0.22 * m, -h, w * (1 - open * 0.22), h); }),
+  detail: (c, g, t) => { const dx = open * w * 0.22 * m, dw = w * (1 - open * 0.22);
+    if (open > 0) { const gx = m > 0 ? -w / 2 : w / 2 - w * 0.22 * open, gw = w * 0.22 * open, fl = 0.85 + 0.15 * Math.sin(t * 7.3) * Math.sin(t * 2.9);
+      const lg = c.createLinearGradient(gx, 0, gx + gw, 0); lg.addColorStop(0, rgb(g.light, fl)); lg.addColorStop(1, rgb(LOOK.mixc(g.light, [255, 255, 255], 0.4), fl));
+      c.fillStyle = lg; c.fillRect(gx, -h, gw, h); }
+    c.strokeStyle = rgb(g.shade, 0.35); c.lineWidth = 6;
+    for (const [py, ph] of [[-h + 60, h * 0.36], [-h * 0.5 + 20, h * 0.36]]) { c.beginPath(); c.roundRect(-w / 2 + dx + 46, py, dw - 92, ph, 8); c.stroke(); }
+    const hx = m > 0 ? w / 2 - 50 : -w / 2 + 50; c.fillStyle = rgb(g.rim, 0.9); c.beginPath(); c.arc(hx, -h * 0.48, 15, 0, TAU); c.fill(); c.fillRect(hx - (m > 0 ? 40 : 0), -h * 0.48 - 6, 40, 12); } }; };
+// two table legs under a short surface (layer mid), from the apron (top) down to the floor at y
+PROPS.legs = ({ x = 0, y = 0, top = 0, span = 400, color = '#3a2a2a' } = {}) => ({ id: 'legs', x, y, w: span + 40, h: y - top, layer: 'mid', color, sink: 0.3, shadow: true,
+  path: () => _P((p) => { _rr(p, -span / 2, -(y - top), 26, y - top, 6); _rr(p, span / 2 - 26, -(y - top), 26, y - top, 6); }) });
+// coat hooks with a hanging coat and a scarf (layer back)
+PROPS.coat = ({ x = 0, y = -420, s = 1, color = '#c0566a' } = {}) => ({ id: 'coat', x, y, w: 260 * s, h: 520 * s, layer: 'back', color, sink: 0.3, shadow: false,
+  path: () => _P((p) => { p.moveTo(-40 * s, -500 * s); p.quadraticCurveTo(0, -520 * s, 40 * s, -500 * s); p.lineTo(120 * s, -380 * s); p.lineTo(110 * s, 0); p.lineTo(-110 * s, 0); p.lineTo(-120 * s, -380 * s); p.closePath(); }),
+  detail: (c, g, t) => { c.fillStyle = rgb(LOOK.tone('#2a2a38', g, 0.3)); c.fillRect(-160 * s, -530 * s, 320 * s, 18 * s);
+    c.strokeStyle = rgb(g.shade, 0.4); c.lineWidth = 6 * s; c.beginPath(); c.moveTo(0, -500 * s); c.lineTo(0, -40 * s); c.stroke();
+    c.fillStyle = rgb(LOOK.tone('#e8c35a', g, 0.3)); c.beginPath(); c.moveTo(-50 * s, -480 * s); c.lineTo(-20 * s, -470 * s); c.lineTo(-30 * s + Math.sin(t * 1.1) * 4 * s, -150 * s); c.lineTo(-70 * s + Math.sin(t * 1.1) * 4 * s, -160 * s); c.closePath(); c.fill(); } });
+// a sofa seen from the front-side, standing on the floor behind (layer back)
+PROPS.sofa = ({ x = 0, y = 0, s = 1, len = 1100, color = '#4f6aa0', flip = false } = {}) => { const m = flip ? -1 : 1;
+  return { id: 'sofa', x, y, w: len * s, h: 440 * s, layer: 'back', color, sink: 0.3, shadow: true,
+  path: () => _P((p) => { const l = len * s; _rr(p, -l / 2, -440 * s, l, 260 * s, 60 * s); _rr(p, -l / 2 - 60 * s, -280 * s, 160 * s, 240 * s, 50 * s); _rr(p, l / 2 - 100 * s, -280 * s, 160 * s, 240 * s, 50 * s);
+    _rr(p, -l / 2 + 60 * s, -210 * s, l - 120 * s, 150 * s, 30 * s); p.rect(-l / 2 + 20 * s, -60 * s, 20 * s, 60 * s); p.rect(l / 2 - 40 * s, -60 * s, 20 * s, 60 * s); }),
+  detail: (c, g, t) => { const l = len * s; c.save(); c.scale(m, 1);
+    for (let i = 0; i < 3; i++) { c.fillStyle = rgb(LOOK.tone(i === 1 ? '#e8b84a' : '#d9d2c4', g, 0.3)); c.save(); c.translate(-l / 2 + 190 * s + i * 150 * s, -250 * s); c.rotate(-0.12 + i * 0.1 + Math.sin(t * 0.7 + i) * 0.01);
+      c.beginPath(); c.roundRect(-75 * s, -80 * s, 150 * s, 130 * s, 30 * s); c.fill(); c.restore(); }
+    c.fillStyle = rgb(LOOK.tone('#8a9ac8', g, 0.35)); c.beginPath(); c.moveTo(l * 0.05, -210 * s); c.quadraticCurveTo(l * 0.25, -260 * s, l * 0.42, -200 * s); c.lineTo(l * 0.38, -60 * s); c.lineTo(l * 0.08, -60 * s); c.closePath(); c.fill();
+    c.restore(); } }; };
+// a remote control lying flat (layer mid)
+PROPS.remote = ({ x = 0, y = 0, s = 1 } = {}) => ({ id: 'remote', x, y, w: 200 * s, h: 30 * s, layer: 'mid', color: '#22232e', sink: 0.1,
+  path: () => _P((p) => _rr(p, -100 * s, -26 * s, 200 * s, 26 * s, 12 * s)),
+  detail: (c) => { c.fillStyle = '#ff6b5a'; c.beginPath(); c.arc(-70 * s, -13 * s, 6 * s, 0, TAU); c.fill(); } });

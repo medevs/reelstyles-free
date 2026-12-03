@@ -14,7 +14,7 @@ A story told only through a conversation. The phone is a **lit object in a real 
 night `#0B0D18` · screen `#121629` · their bubble `#323C66` · our bubble `#FF7A59` · saffron `#FFC857` (avatar, read tick, card) · mint `#7BE0C3` (online) · text `#EEF2FF` · ink `#160F14`. The set takes its colours from the grade (`wall`, `surface`, `out`, `shade`, `light`, `rim`); a prop colour goes through `LOOK.tone()` so it sits in the grade.
 
 ## Type
-Inter. Floating column: 500 at 46 px (50 px vertical), names 800 44 px, times 30 px white. Phone texture: 30 px. Card: 900, fit to 80% of the width, `sub` 800 60 px. `F()` in `engine/chat.js` never goes under 28 px. Optional shot caption: `caption: { text, at: 'tl'|'tr'|'bl'|'br' }`, 52 px on a plate.
+Inter. Floating column: 500 at 46 px (64 px vertical), names 800 44 px (56), times 30 px white (40). Vertical captions 800 72 px (never under 64) on a dark plate. Phone texture: 30 px. Card: 900, fit to 80% of the width, `sub` 800 60 px. `F()` in `engine/chat.js` never goes under 28 px. Optional shot caption: `caption: { text, at: 'tl'|'tr'|'bl'|'br' }`, 52 px on a plate.
 
 ## Cast and props
 No people, no faces: the two voices are the bubbles and a round initial. Places in `sets/scenes.js`, each a full set (surface, back wall, window with a far view, 3+ props, a near layer) with a phone slot `S.slot` and its dressing on the side away from the chat column:
@@ -40,9 +40,24 @@ Typing dots that stop and restart · a long pause then a one-word reply · a rea
 - The phone is cached per scene + set: `phoneX` of the first shot of a place wins.
 - Never copy a real messenger's colours, chrome or emoji. Card `sub` at most 30 characters; root `data-duration` = `STORY.dur`; the card runs to `dur`.
 
+## Vertical 9:16 (phone Shorts)
+`templates/vertical.html` + `templates/film-v.js` ("The tap", 35 s, actions speak louder than words): the phone is the hero (engine/safe.js tracks it every frame), whole, 30-60% of the frame height; the chat floats in 64 px bubbles. Three layouts per shot, set by `shot(t0, t1, scene, L, sx, o)` in film-v.js:
+- `T` chat on top (y 270-970), the phone standing below it (bottom at y 1650, zoom 1.32).
+- `B` a 72 px headline caption in the band y 270-500 (`caption: { text }`, placed by `labelY()`), the phone under it, the chat below (y 1190-1750).
+- `N` close beat on the phone alone (zoom 2.3, <= 60% of the height), caption above; its own screen is readable here. One or two per film.
+Five places: `desk`, `bedside`, `kitchen`, `hall` (front door, `open: 0-1` ajar, coat hooks, console table, key bowl, sconce), `sofa` (sofa behind, side table, remote, glass, floor lamp, TV flicker). Each shot <= 2 s and changes place, layout, side (`set: { flip: true }`) or grade. Twist cards <= 2 s each (a 4 s card is the same picture on three 1-s stills: split it in two cards, the second in another colour). `endCard(DUR - 2, DUR, [...])` over a last shot that keeps moving.
+
+### Vertical pitfalls
+- A tall item (a photo) used to vanish once its top scrolled past the column top and left an empty column: the fade now goes by the item's lower part; photos are 52% of the column width in 9:16.
+- Captions only on `B` and `N` shots: on a `T` shot the label band is the chat column (layout check: "caption covers the chat column").
+- The phone texture text is 30 px on a 600 px screen: unreadable on wides, by design; the story is read in the floating column. Only `N` shows the screen.
+- Same scene + set = one cached place: `flip: true` or `open` makes a different place (and needs its own `phoneX`).
+- Messages after `dur` still show their typing dots (the demo ends on "me typing" under the end card).
+
 ## Files
-- `templates/index.html` (16:9) or `templates/vertical.html` (9:16, copy as `index.html`) + `templates/film.js` (the starter, "Juno and the studio door") to the folder root next to `engine/`, `sets/`, `fonts/`, `tools/`. Load order: gsap, `engine/runtime.js`, `engine/look.js`, `sets/props.js`, `sets/scenes.js`, `engine/chat.js`, `film.js`.
+- `templates/index.html` (16:9) + `templates/film.js` (the starter, "Juno and the studio door"), or `templates/vertical.html` + `templates/film-v.js` (9:16), copied as `index.html` + `film.js` to the folder root next to `engine/`, `sets/`, `fonts/`, `tools/`. Load order: gsap, `engine/runtime.js`, `engine/safe.js`, `engine/look.js`, `sets/props.js`, `sets/scenes.js`, `engine/chat.js`, `film.js`.
 - `look-test/h/`: proof film "The cat" (desk, kitchen, desk close, bedside, card).
 - Stills: `npx -y hyperframes@0.8.96 snapshot . --at 1,3,5,7,9 --no-end -o snapshots`.
-- **Render**: `bash tools/render.sh out.mp4` in the foreground: lint, `tools/layout-check.mjs` (phone inside and big enough, chat column and captions inside, never over the phone), render, `tools/holdcheck.mjs`, `clip-measure --gate`.
+- **Render**: `bash tools/render.sh out.mp4` in the foreground: lint, `tools/layout-check.mjs` (engine/safe.js rules every 0.25 s: phone whole and >= 25% of the height in 9:16, labels in x 108-918, framing; the chat column and captions never over the phone), render, then `tools/vcheck.sh` in 9:16 (holds, a new picture every 2 s, moving frame 0, layout). 9:16: `bash tools/vcheck.sh out.mp4` must print `vcheck: pass` (about 6 s of wall time per film second with 3 workers). `tools/holdcheck.mjs` stays for 16:9 hold checks by hand.
+- Contact sheet: `ffmpeg -i out.mp4 -vf fps=1,scale=180:320,tile=9x4 -frames:v 1 sheet.jpg`, look at it: phone big, labels readable, >= 5 places.
 - Sound (optional): `node sfx.mjs` writes `audio/sfx.wav`; add it as an `<audio class="clip">` in `#root`.

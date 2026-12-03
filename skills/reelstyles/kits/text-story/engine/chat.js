@@ -19,7 +19,8 @@ const CHAT = (() => {
   const geo = (o) => { o.lh = Math.round(o.text * 1.28); o.k = o.text / 42; o.maxB = Math.round(o.bw * (o.maxR || 0.8)); o.typeH = Math.round(84 * o.k); return o; };
   const TEX = geo({ bx: 0, bw: 600, hy: 0, hh: 150, vy: 150, vh: 900, cy: 1060, ch: 130, text: 30, side: 22, pad: 18, maxR: 0.76, tex: true });
   const FW = portrait ? 920 : 780;
-  const FLT = geo({ bx: 0, bw: FW, hh: 120, vy: 0, vh: 0, text: portrait ? 50 : 46, side: 0, pad: 26, maxR: 0.86, meDots: true });
+  // 9:16: bubbles at 64 px (a phone screen, read in 1 s), names 56, times 40 (owner 11-02: labels >= 64 px, high contrast)
+  const FLT = geo({ bx: 0, bw: FW, hh: portrait ? 132 : 120, vy: 0, vh: 0, text: portrait ? 64 : 46, side: 0, pad: portrait ? 34 : 26, maxR: portrait ? 0.9 : 0.86, meDots: true });
 
   let S = null, cards = [], LT = null, LF = null, tex = null, tctx = null; const QA = { fbox: null, hero: null };
   const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
@@ -43,7 +44,7 @@ const CHAT = (() => {
     const rows = [];
     (story.history || []).forEach((m) => rows.push({ ...m, at: -100, typing: 0 }));
     (story.events || []).forEach((e) => { if (e.text || e.photo) rows.push({ ...e }); });
-    let y = Math.round(26 * G.k); const photoW = Math.min(G.maxB, Math.round(G.bw * 0.7)), padY = Math.round(20 * G.k);
+    let y = Math.round(26 * G.k); const photoW = Math.min(G.maxB, Math.round(G.bw * (portrait && !G.tex ? 0.52 : 0.7))), padY = Math.round(20 * G.k);
     rows.forEach((m, i) => {
       const next = rows[i + 1];
       if (m.photo) { m.w = photoW; m.h = Math.round(photoW * 0.72); }
@@ -119,7 +120,8 @@ const CHAT = (() => {
     if (sy > G.vy + G.vh + 20 || sy + m.h < G.vy - 140 * k) return;
     const right = m.from === 'me', col = right ? PAL.me : PAL.them, tc = right ? PAL.ink : PAL.text;
     const x0 = right ? G.bx + G.bw - G.side : G.bx + G.side, lit = !G.tex;
-    const fa = fade ? clamp((sy - G.vy + fade * 0.25) / fade) : 1;
+    // fade out at the top of the view by the item's lower part: a tall photo half scrolled away stays (cut by the view), it never blanks the column
+    const fa = fade ? clamp((sy + Math.min(m.h, G.lh * 1.6) * (G.tex || !portrait ? 0 : 1) - G.vy + fade * 0.25) / fade) : 1;
     if (typing) {
       const p = spring(t - (m.at - m.typing), 8, 0.6), w = 150 * k, bx = right ? x0 - w : x0;
       c.save(); c.globalAlpha = clamp(p * 3) * fa * (right ? 0.85 : 1); c.translate(x0, sy + G.typeH); c.scale(0.8 + 0.2 * p, 0.8 + 0.2 * p); c.translate(-x0, -(sy + G.typeH));
@@ -136,7 +138,7 @@ const CHAT = (() => {
       c.fillStyle = tc; c.font = F('500', G.text); c.textAlign = 'left'; c.textBaseline = 'middle';
       m.lines.forEach((s2, i) => c.fillText(s2, bx + G.pad + 6, sy + 20 * k + G.lh * (i + 0.5) + 1)); }
     if (m.final) {
-      const ty = sy + m.h + 30 * k, mp = G.tex ? 22 : 30; c.font = F('600', mp); c.textBaseline = 'middle';
+      const ty = sy + m.h + 30 * k, mp = G.tex ? 22 : portrait ? 40 : 30; c.font = F('600', mp); c.textBaseline = 'middle';
       const meta = lit ? 'rgba(255,255,255,0.86)' : PAL.dim;
       if (right) { c.textAlign = 'right'; c.fillStyle = meta; c.fillText(m.time || '', x0 - 46 * k, ty);
         const rd = dt > (m.read ?? 1.0), pr = spring(dt - (m.read ?? 1.0), 9, 0.5);
@@ -173,7 +175,9 @@ const CHAT = (() => {
   function floatRect(s) {
     const f = s.float || (portrait ? 'b' : 'r');
     if (typeof f === 'object') return f;
-    if (portrait) return { x: (W - FW) / 2, y: f === 't' ? 160 : H * 0.47, w: FW, h: f === 't' ? H * 0.4 : H * 0.53 - 260 };
+    // 9:16: 't' = the chat on top (y 270-970, under the app's top bar), the phone below it; 'b' = the phone on top (a caption
+    // label above it in the band y 270-500), the chat below (y 1190-1750)
+    if (portrait) return { x: (W - FW) / 2, y: f === 't' ? 270 : 1190, w: FW, h: f === 't' ? 700 : 560 };
     return { x: f === 'l' ? 120 : W - 120 - FW, y: 96, w: FW, h: H - 192 };
   }
   function floatChat(c, t, s, cam) {
@@ -193,12 +197,12 @@ const CHAT = (() => {
       c.fillStyle = i % 2 ? 'rgba(255,200,87,0.07)' : 'rgba(160,175,255,0.08)'; c.beginPath(); c.arc(bx, by, br, 0, TAU); c.fill(); }
     c.restore();
     c.strokeStyle = 'rgba(255,255,255,0.14)'; c.lineWidth = 2; rr(c, R.x - 40, R.y - 30, R.w + 80, R.h + 60, 44); c.stroke();
-    const kk = S.contact, typ = typingNow(t), cy = R.y + G.hh / 2, ax = s.float === 'l' || portrait ? R.x + 54 : R.x + 54;
-    c.save(); c.shadowColor = 'rgba(5,6,18,0.5)'; c.shadowBlur = 30; c.shadowOffsetY = 10; c.fillStyle = 'rgba(18,22,41,0.82)'; rr(c, R.x, R.y, 560, G.hh, G.hh / 2); c.fill(); c.restore();
-    avatar(c, ax, cy, 42, kk.initial, kk.color);
-    c.fillStyle = PAL.text; c.font = F('800', 44); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(kk.name, ax + 66, cy - 16);
-    c.font = F('500', 30); c.fillStyle = typ ? PAL.saffron : PAL.mint; c.fillText(typ ? 'typing…' : 'online', ax + 90, cy + 26);
-    c.beginPath(); c.arc(ax + 74, cy + 26, 8 * (1 + 0.25 * Math.sin(t * 4)), 0, TAU); c.fill();
+    const kk = S.contact, typ = typingNow(t), hk = portrait ? 1.25 : 1, cy = R.y + G.hh / 2, ax = R.x + 54 * hk;
+    c.save(); c.shadowColor = 'rgba(5,6,18,0.5)'; c.shadowBlur = 30; c.shadowOffsetY = 10; c.fillStyle = 'rgba(18,22,41,0.82)'; rr(c, R.x, R.y, 560 * hk, G.hh, G.hh / 2); c.fill(); c.restore();
+    avatar(c, ax, cy, 42 * hk, kk.initial, kk.color);
+    c.fillStyle = PAL.text; c.font = F('800', 44 * hk); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(kk.name, ax + 66 * hk, cy - 17 * hk);
+    c.font = F('500', 30 * hk); c.fillStyle = typ ? PAL.saffron : PAL.mint; c.fillText(typ ? 'typing…' : 'online', ax + 90 * hk, cy + 26 * hk);
+    c.beginPath(); c.arc(ax + 74 * hk, cy + 26 * hk, 8 * hk * (1 + 0.25 * Math.sin(t * 4)), 0, TAU); c.fill();
     c.beginPath(); c.rect(R.x - 60, G.vy - 6, R.w + 120, G.vh + 60); c.clip();
     LF.items.forEach((m) => drawItem(c, m, t, LF, 60));
     c.restore();
@@ -213,7 +217,7 @@ const CHAT = (() => {
     for (let i = -6; i < 14; i++) { c.save(); c.translate(i * sw * 2 + off, 0); c.rotate(0.35); c.fillRect(-W, -H, sw, H * 3); c.restore(); } c.restore();
     const pulse = 0.5 + 0.5 * Math.sin(dt * 2.2), rg = c.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * (0.55 + 0.05 * pulse));
     rg.addColorStop(0, 'rgba(255,255,255,0.3)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = rg; c.fillRect(0, 0, W, H);
-    const boxW = W * (portrait ? 0.84 : 0.8), n = cd.lines.length, cap = portrait ? 210 : 230;
+    const boxW = W * (portrait ? 0.74 : 0.8), n = cd.lines.length, cap = portrait ? 210 : 230;
     let px = cap; while (px > MIN_PX && Math.max(...cd.lines.map((s) => (c.font = F('900', px), c.measureText(s.toUpperCase()).width))) > boxW) px -= 4;
     const lh = px * 1.02, tot = lh * n, zoom = 1 + 0.06 * Math.min(dt / 2.4, 1.6) + 0.01 * Math.sin(dt * 1.7);
     c.save(); c.translate(W / 2, H / 2); c.scale(zoom, zoom); c.rotate(Math.sin(dt * 0.8) * 0.004);
@@ -226,7 +230,10 @@ const CHAT = (() => {
       c.fillText(up, 0, 4); c.restore();
     });
     c.restore();
-    if (cd.sub) { const p = spring(dt - 0.2 * n - 0.2, 8, 0.7); c.save(); c.globalAlpha = clamp(p); c.fillStyle = fg; c.font = F('800', 60); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = cd.subCol || '#3a1d10';
+    // the type block is the key object of the card (engine/safe.js): its screen box after the zoom, the coral bar included
+    if (typeof track === 'function') { let bw = 0; c.font = F('900', px); cd.lines.forEach((s, i) => { bw = Math.max(bw, c.measureText(s.toUpperCase()).width + (i === n - 1 && n > 1 ? 56 : 0)); });
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0); track('key', W / 2 - bw / 2 * zoom, H / 2 - (tot / 2 + lh * 0.1) * zoom, W / 2 + bw / 2 * zoom, H / 2 + (tot / 2 + lh * 0.1) * zoom, 'twist card'); c.restore(); }
+    if (cd.sub) { const p = spring(dt - 0.2 * n - 0.2, 8, 0.7); c.save(); c.globalAlpha = clamp(p); c.fillStyle = fg; c.font = F('800', portrait ? 68 : 60); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = cd.subCol || '#3a1d10';
       c.fillText(cd.sub, W / 2, H * (portrait ? 0.76 : 0.87) + (1 - p) * 20 + Math.sin(dt * 2) * 4); c.restore(); }
     LOOK.post(c, LOOK.GRADES[cd.grade || 'warm'], t, null, null, 0);
   }
@@ -240,10 +247,17 @@ const CHAT = (() => {
     const s = LOOK.shotAt(t), cam = LOOK.camOf(s, t), g = LOOK.grade(s, t);
     const ls = LOOK.scene(c, t, s, cam, g);
     LOOK.post(c, g, t, ls[0], ls[1]);
+    const ph = s.S.props.find((p) => p.id === (s.hero || 'phone'));
+    if (ph) { const [x0, y0] = LOOK.toScreen(cam, ph.x - ph.w / 2, ph.y - ph.h), [x1, y1] = LOOK.toScreen(cam, ph.x + ph.w / 2, ph.y); QA.hero = { kind: 'hero', name: ph.id, x0, y0, x1, y1 };
+      if (typeof track === 'function') { c.setTransform(1, 0, 0, 1, 0, 0); track('hero', x0, y0, x1, y1, ph.id); } }   // engine/safe.js: the phone is the hero
     if (s.float !== 'none') floatChat(c, t, s, cam);
     LOOK.caption(c, t, s, g);
-    const ph = s.S.props.find((p) => p.id === (s.hero || 'phone'));
-    if (ph) { const [x0, y0] = LOOK.toScreen(cam, ph.x - ph.w / 2, ph.y - ph.h), [x1, y1] = LOOK.toScreen(cam, ph.x + ph.w / 2, ph.y); QA.hero = { kind: 'hero', name: ph.id, x0, y0, x1, y1 }; }
+    if (portrait && typeof qaNote === 'function') {   // 9:16: the chat column and the caption never cover the phone, the column stays inside the frame
+      const hb = QA.hero, fb = QA.fbox, cb = LOOK.box, hit = (a, b) => a && b && a.x1 > b.x0 + 4 && a.x0 < b.x1 - 4 && a.y1 > b.y0 + 4 && a.y0 < b.y1 - 4;
+      if (hit(fb, hb)) qaNote(`chat column (y ${Math.round(fb.y0)}-${Math.round(fb.y1)}) covers the phone (y ${Math.round(hb.y0)}-${Math.round(hb.y1)}): float 't' wants the phone under y 1000, 'b' the phone above y 1160 (move cam)`);
+      if (hit(cb, fb)) qaNote(`caption "${cb.name}" covers the chat column: use captions on float 'b' or 'none' shots`);
+      if (fb && (fb.x0 < 40 || fb.x1 > W - 40 || fb.y1 > H - 120)) qaNote(`chat column leaves the frame (x ${Math.round(fb.x0)}-${Math.round(fb.x1)}, bottom ${Math.round(fb.y1)})`);
+    }
   }
 
   return {

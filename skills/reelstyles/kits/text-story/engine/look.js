@@ -115,12 +115,16 @@ LOOK.caption = (c, t, s, g) => {
   LOOK.box = null; const k = s.caption; if (!k) return;
   const t0 = k.t0 == null ? s.t0 + 0.2 : k.t0, t1 = k.t1 == null ? s.t1 : k.t1;
   const a = Math.min(ss((t - t0) / 0.3), 1 - ss((t - t1 + 0.3) / 0.3)); if (a < 0.01) return;
-  const px = Math.max(44, k.size || 52); c.setTransform(1, 0, 0, 1, 0, 0); c.font = `800 ${px}px "Inter"`; c.textBaseline = 'middle'; c.textAlign = 'left';
-  const tw = c.measureText(k.text).width, bw = tw + 56, bh = px * 1.6, at = k.at || 'bl', M = 90;
-  const x = at[1] === 'l' ? M : W - M - bw, y = (at[0] === 't' ? M : H - M - bh) + (1 - a) * 12;
+  // 9:16: a 72 px headline plate (never under 64) centred in the label band x 108-918, above the phone (engine/safe.js labelY)
+  const P = H > W && typeof labelY === 'function', M = 90;
+  let px = Math.max(P ? 64 : 44, k.size || (P ? 72 : 52)); c.setTransform(1, 0, 0, 1, 0, 0); c.font = `800 ${px}px "Inter"`; c.textBaseline = 'middle'; c.textAlign = 'left';
+  while (P && px > 64 && c.measureText(k.text).width + 56 > 810) { px -= 2; c.font = `800 ${px}px "Inter"`; }
+  const tw = c.measureText(k.text).width, bw = tw + 56, bh = px * 1.6, at = k.at || 'bl';
+  const x = P ? 513 - bw / 2 : at[1] === 'l' ? M : W - M - bw, y = (P ? labelY(bh) - bh / 2 : at[0] === 't' ? M : H - M - bh) + (1 - a) * 12;
   c.globalAlpha = a; c.fillStyle = 'rgba(14,12,26,0.8)'; c.beginPath(); c.roundRect(x, y, bw, bh, 16); c.fill();
   c.fillStyle = '#FFC857'; c.fillRect(x, y + bh - 6, bw, 6); c.fillStyle = '#FFFFFF'; c.fillText(k.text, x + 28, y + bh / 2 + 1); c.globalAlpha = 1;
   LOOK.box = { kind: 'caption', name: k.text, px, x0: x, y0: y, x1: x + bw, y1: y + bh };
+  if (P) LAYOUT.push({ kind: 'label', name: k.text, x0: x, y0: y, x1: x + bw, y1: y + bh });
 };
 
 // ---- one scene frame: wall + window (far), surface, back props, light, mid props (phone), dust, near layer

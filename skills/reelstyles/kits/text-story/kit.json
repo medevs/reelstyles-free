@@ -2,7 +2,7 @@
   "id": "text-story",
   "name": "Chat text story",
   "version": "1.1.0",
-  "description": "A story told through a chat: the phone stands lit in a real place (desk, kitchen, bedside; grade per mood, one key light, depth layers, dust, grain) while the conversation floats beside it in big readable bubbles; typing dots, spring-in messages, code-drawn photos and a full-frame twist card.",
+  "description": "A story told through a chat: the phone stands lit in a real place (desk, kitchen, bedside; grade per mood, one key light, depth layers, dust, grain) while the conversation floats beside it in big readable bubbles; typing dots, spring-in messages, code-drawn photos and a full-frame twist card. A phone-ready 9:16 template puts the phone whole at 30-60% of the frame with the chat in 64 px bubbles above or below it, 72 px headline captions, five places (desk, bedside, kitchen, hall, sofa) and a new picture every 2 s.",
   "family": "chat",
   "dim": "2d",
   "tier": "pro",
@@ -37,6 +37,11 @@
       "sha256": "7b1e56f0cb3a452f57f4f311621bf67ad9b7fa9501dd5afd996853c80c1e50e4"
     },
     {
+      "path": "LESSONS.md",
+      "bytes": 547,
+      "sha256": "919e9c1604197134d25c351456293e5bba2b256170e27f948fcf6988e497e5d5"
+    },
+    {
       "path": "LICENSES/ASSETS.md",
       "bytes": 919,
       "sha256": "1b168ff575ef3d8afdc9d3927ffab331f00273856238e99dfd43f4817ca544eb"
@@ -48,23 +53,28 @@
     },
     {
       "path": "STYLE.md",
-      "bytes": 5896,
-      "sha256": "70c0d7df4225a7d88219e4486db351591a5723f6f46a42eedb4bf1e8227ed4b6"
+      "bytes": 8399,
+      "sha256": "07241f732afb94f8cf985a6ede01c4d47ca46322fb13be4743770eabe9f278a4"
     },
     {
       "path": "engine/chat.js",
-      "bytes": 21920,
-      "sha256": "c8eb12a2a5185343495850b80923409823af80d626d993d1f43963b7cde986f7"
+      "bytes": 24135,
+      "sha256": "cfb7db3c48dbba62946d1b0703506c8648b17be41f84e6506e6fc85b51438892"
     },
     {
       "path": "engine/look.js",
-      "bytes": 10974,
-      "sha256": "de0f3d094ce937495a2d9178a6e2d4a387e7b25fc6a2b75c50e7cb143196acdd"
+      "bytes": 11419,
+      "sha256": "2a837de56443cf410fc34ffaa3efce4508d4b400876c817837deb48575e7254c"
     },
     {
       "path": "engine/runtime.js",
-      "bytes": 3161,
-      "sha256": "523c2f845ef545d7aa6438e646f5cf4865eb8b47a8be421ff9794eb9b6eeac4c"
+      "bytes": 3966,
+      "sha256": "347b83758ac645f04e8d4fc6e2d668e6089ffdb60f70d2411fd961df65e6df9c"
+    },
+    {
+      "path": "engine/safe.js",
+      "bytes": 13769,
+      "sha256": "dec05b9f70ce387e6308bdfb6f6892d4b1cec1ff823dd6cec79f01f5b26b5a79"
     },
     {
       "path": "fonts/Inter-500.woff2",
@@ -93,13 +103,18 @@
     },
     {
       "path": "sets/props.js",
-      "bytes": 12486,
-      "sha256": "82fab8c285b0993e94e3d26644cf571e6b2ce0346991b980ca23291f785f59b0"
+      "bytes": 17025,
+      "sha256": "b3c455b6be3f4a75e2c019c488ea9bc9dc62f14ac4d840cd290e8544b50959cb"
     },
     {
       "path": "sets/scenes.js",
-      "bytes": 10700,
-      "sha256": "35c73f32dacc57b106b7e75f97474d2cec60c48af4f17f8f7fad132eff54e101"
+      "bytes": 13467,
+      "sha256": "e7c9de705b4eebd2f260023e706b1fce0d5e293ea99974b2b02aa33dee60e615"
+    },
+    {
+      "path": "templates/film-v.js",
+      "bytes": 8702,
+      "sha256": "ade022429a25b4411a12d98e3341601a63b56142bc9304b0b54c7c2af53e707f"
     },
     {
       "path": "templates/film.js",
@@ -108,8 +123,8 @@
     },
     {
       "path": "templates/index.html",
-      "bytes": 1171,
-      "sha256": "dfacf2f49f164858524bec73d8b8ee90ab43538f33ebaa839bec9b478f26ec0c"
+      "bytes": 1305,
+      "sha256": "7fff1a876de4aa58f336ea23053506ed1f32720289e2549efc555d16d9eb685b"
     },
     {
       "path": "templates/sfx.mjs",
@@ -118,8 +133,8 @@
     },
     {
       "path": "templates/vertical.html",
-      "bytes": 1171,
-      "sha256": "f4d66a9eaf7233219e6703be1f48bb25f2f8fde31c7fc58bb48d024a39bc7d38"
+      "bytes": 1336,
+      "sha256": "427bab3a12df6f50a6c2ffa04ad620aa8d8a6f7ee0f996d4d6bb2aa3ca7ca137"
     },
     {
       "path": "tools/holdcheck.mjs",
@@ -128,13 +143,18 @@
     },
     {
       "path": "tools/layout-check.mjs",
-      "bytes": 6247,
-      "sha256": "30a42b9ae108a8c3cc2ea756d5a4c0f865f2370d749a02cc9ad9596928229cf0"
+      "bytes": 9193,
+      "sha256": "cd69e026e262dcb39ba4b2d75718ac2fbff12b25da4ed95fea957e998dd3b84b"
     },
     {
       "path": "tools/render.sh",
-      "bytes": 1772,
-      "sha256": "ac9a3b95db2f9eea9b1165589d81f93488c45665ebec78878df196be961facbb"
+      "bytes": 2961,
+      "sha256": "8d93b07ca38bcd0c6cc86d38c43ae5c77883d05b1b1dce6d64a861e76e782c55"
+    },
+    {
+      "path": "tools/vcheck.sh",
+      "bytes": 3432,
+      "sha256": "ffbcfbec593284c084713bf8d04e87cf281f9a1378e93b1f3d1b83598e40a3bb"
     }
   ]
 }

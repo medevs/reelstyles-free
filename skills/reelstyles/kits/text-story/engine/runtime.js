@@ -34,16 +34,28 @@ function kf(keys, t) {
   return keys[keys.length - 1][1];
 }
 const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-let TT = 0;   // the current film time (read by FFQA for tools/layout-check.mjs)
+let TT = 0;   // the current film time (read by FFQA and engine/safe.js)
+var ctx = null;   // the film canvas context: engine/safe.js measures track() boxes with its transform
+const HAND = '"Inter", "Helvetica Neue", Arial, sans-serif';   // engine/safe.js end card font
+// 9:16 (templates/vertical.html loads engine/safe.js right after this file): every frame clears LAYOUT, CHAT.render tracks the
+// phone as the hero (or the twist card as the key object) and pushes the shot caption as a label, then drawEnd() + qaFrame().
+// tools/layout-check.mjs steps the film with renderFrame(t).
+let _RF = null;
+function renderFrame(t) {
+  TT = t; if (typeof LAYOUT !== 'undefined') LAYOUT.length = 0;
+  _RF(ctx, t);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none';
+  if (typeof LAYOUT !== 'undefined') { drawEnd(); qaFrame(); }   // engine/safe.js: end card + layout QA
+}
 
 function mountFilm(duration, renderFn, prep, id = 'main') {
-  const ctx = CV.getContext('2d');
+  ctx = CV.getContext('2d'); _RF = renderFn;
   const fonts = ['500', '800', '900'].map((w) => document.fonts.load(`${w} 40px "Inter"`));
   Promise.all(fonts).then(() => {
     if (prep) prep(ctx);   // layout that measures text must wait for the fonts
     const st = { t: 0 }, tl = gsap.timeline({ paused: true });
-    tl.to(st, { t: duration, duration, ease: 'none', onUpdate: () => { TT = st.t; renderFn(ctx, st.t); } });
-    renderFn(ctx, 0);
+    tl.to(st, { t: duration, duration, ease: 'none', onUpdate: () => renderFrame(st.t) });
+    renderFrame(0);
     window.__timelines[id] = tl;   // register only after the build (HyperFrames rule)
   });
 }

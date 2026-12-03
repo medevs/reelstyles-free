@@ -15,7 +15,7 @@ Kit folder: `kits/<id>/`. Aspects = the frame sizes the kit is tested in. Best f
 | `text-story` | Chat text story | Motion graphics | 16:9, 9:16 | money-disaster, pain-word-silent |
 | `cel-anime-80s` | Cel anime 80s | Cartoon | 16:9, 9:16 | animated-movie, pain-word-silent |
 
-## Not in this tier (120)
+## Not in this tier (130)
 
 These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_source=free-kit
 
@@ -141,3 +141,13 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `chalkboard` | Chalkboard | Motion graphics | 16:9 |
 | `domino-run` | Domino run | Code art | 16:9 |
 | `crime-city` | Crime City | Retro & internet | 9:16 |
+| `ink-caricature` | Ink Caricature | Cartoon | 16:9, 9:16 |
+| `kawaii-pastel` | kawaii-pastel | Cartoon | 16:9, 9:16 |
+| `sketch-diagram` | Sketch diagram | Motion graphics | 16:9, 9:16 |
+| `ballpoint-notebook` | Ballpoint notebook | Motion graphics | 16:9, 9:16 |
+| `papercraft-mat` | Papercraft mat | Craft | 16:9, 9:16 |
+| `transit-map` | Transit map | Motion graphics | 16:9, 9:16 |
+| `thermal-xray` | Thermal X-ray | 3D & cutaway | 16:9, 9:16 |
+| `handheld-pixel` | Handheld Pixel | Retro & internet | 16:9, 9:16 |
+| `tarot-deck` | Tarot Deck | Paper & print | 16:9, 9:16 |
+| `bauhaus-poster` | Bauhaus Poster | Paper & print | 16:9 |

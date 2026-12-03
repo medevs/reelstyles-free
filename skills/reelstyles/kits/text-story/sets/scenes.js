@@ -3,7 +3,8 @@
 //  parallax), light [x, y] (the key light), props [...], back(), surface(), near() }. Every recipe gives a floor or
 //  surface, a back wall with a window to a far view, 3+ props and a blurred near layer. The phone is placed by the film:
 //  S.props.push(PROPS.phone({ x: S.slot, y: S.y })). World: [0, 0, 1] shows x -960..960, y -540..540 (16:9).
-//  Recipes: desk (lamp, books, mug, plant, picture), bedside (bed behind, lamp, clock, glass), kitchen (tiles, pendant, kettle, fruit bowl, mug).
+//  Recipes: desk (lamp, books, mug, plant, picture), bedside (bed behind, lamp, clock, glass), kitchen (tiles, pendant, kettle, fruit bowl, mug),
+//  hall (front door, open: 0-1 ajar; coat hooks, console table, key bowl, sconce), sofa (sofa behind, side table, remote, glass, floor lamp, TV flicker).
 //  view: 'city' | 'dawn' | 'trees' is what the window shows.
 // =====================================================================
 const SCENES = {};
@@ -118,5 +119,38 @@ SCENES.kitchen = (o = {}) => {
   S.props.push(lamp, PROPS.kettle({ x: X(-640), y: S.y, flip: o.flip }), PROPS.bowl({ x: X(0), y: S.y + 4, s: 0.85 }), PROPS.mug({ x: X(220), y: S.y + 10, s: 0.8, color: '#3f7fb0' }));
   S.light = [X(-560), -340];
   S.near = (c, g) => _near(c, g, 'bottle', m);
+  return S;
+};
+// the hallway: front door on the back wall (open: 0-1 ajar), coat hooks, a console table with a key bowl, a wall sconce
+SCENES.hall = (o = {}) => {
+  const m = o.flip ? -1 : 1, X = (v) => v * m, fy = 560;
+  const S = _room({ view: 'trees', curtain: '#5a7a6a', win: [X(-900), -640, 260, 220], floorY: fy, floor: '#7a5a4a', ...o });
+  _surface(S, { x0: m > 0 ? -760 : -140, x1: m > 0 ? 140 : 760, depth: 80, face: 120, grain: 0.2, ...o });
+  S.slot = X(-260);
+  S.props.push(PROPS.door({ x: X(420), y: fy - 40, open: o.open ?? 0, flip: o.flip }), PROPS.coat({ x: X(-20), y: -40, s: 0.85, color: '#b0485a' }),
+    PROPS.frame({ x: X(-560), y: -300, w: 240, h: 300 }), PROPS.legs({ x: X(-310), y: fy + 40, top: S.y + 163, span: 820 }),
+    PROPS.bowl({ x: X(-560), y: S.y + 4, s: 0.7, fruit: ['#d9b44a', '#c9c9d4', '#d9b44a'] }), PROPS.plant({ x: X(30), y: S.y - 8, s: 0.6 }));
+  S.light = [X(-540), -520];
+  S.props.push({ id: 'sconce', x: S.light[0], y: S.light[1] + 30, w: 120, h: 90, layer: 'back', color: '#2e2a2a', shadow: false,
+    path: () => { const p = new Path2D(); p.rect(-10, 20, 20, 60); p.moveTo(-60, 0); p.lineTo(-30, -60); p.lineTo(30, -60); p.lineTo(60, 0); p.closePath(); return p; },
+    detail: (c, g) => { c.fillStyle = rgb(g.light); c.beginPath(); c.ellipse(0, 0, 56, 10, 0, 0, TAU); c.fill(); } });
+  S.near = (c, g) => _near(c, g, 'leaves', m);
+  return S;
+};
+// the living room: a sofa behind, a small side table with the phone, a remote and a glass, a floor lamp, a TV flickering off-screen
+SCENES.sofa = (o = {}) => {
+  const m = o.flip ? -1 : 1, X = (v) => v * m, fy = 520;
+  const S = _room({ view: 'city', curtain: '#9a6a3a', win: [X(500), -620, 460, 380], floorY: fy, floor: '#4a3a5a', ...o });
+  _surface(S, { x0: m > 0 ? -560 : -40, x1: m > 0 ? 40 : 560, depth: 70, face: 110, grain: 0.2, ...o });
+  const lamp = PROPS.lamp({ x: X(-760), y: S.y, s: 1.05, side: m, color: '#3a3040' });
+  S.slot = X(-260);
+  S.props.push(PROPS.sofa({ x: X(420), y: fy + 10, s: 1, flip: o.flip }), lamp, PROPS.legs({ x: X(-260), y: fy + 50, top: S.y + 153, span: 520 }),
+    PROPS.remote({ x: X(-470), y: S.y + 6, s: 0.8 }), PROPS.glass({ x: X(-60), y: S.y + 8, s: 0.8 }));
+  S.light = lamp.light;
+  const back = S.back;
+  S.back = (c, g, t, cam) => { back(c, g, t, cam);                       // the TV's cold flicker on the wall from the right
+    const f = 0.5 + 0.25 * Math.sin(t * 5.1) * Math.sin(t * 1.7) + 0.15 * Math.sin(t * 13.3);
+    LOOK.pool(c, X(900), -150, 700, 520, LOOK.mixc(g.screen, [120, 160, 255], 0.4), 0.35 * f); };
+  S.near = (c, g) => _near(c, g, 'duvet', m);
   return S;
 };
