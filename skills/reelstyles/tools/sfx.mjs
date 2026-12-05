@@ -3,10 +3,10 @@
 // No audio files: every sound is an ffmpeg formula (aevalsrc / anoisesrc), so it ships in the free repo too
 // (the plugin directory takes no audio files) and has no licence question. ffmpeg is already a kit requirement.
 // cues.json: [{ "t": 1.2, "s": "whoosh", "v": 0.8 }, ...]   t = seconds, s = sound name, v = volume 0-1 (default 0.7)
-// `node sfx.mjs --list` prints the sounds, `node sfx.mjs --test` runs the self-check.
+// `node sfx.mjs --list` prints the sounds, `--fetch` adds the 320 SFX Kit sounds (CC0), `node sfx.mjs --test` runs the self-check.
 import { spawnSync } from "node:child_process";
-import { readFileSync, mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync, mkdtempSync, rmSync, existsSync } from "node:fs";
+import { tmpdir, homedir } from "node:os";
 import { join } from "node:path";
 
 // name: [duration s, ffmpeg source filter, what it is for]
@@ -27,21 +27,31 @@ const SOUNDS = {
 
 const run = (args) => spawnSync("ffmpeg", ["-v", "error", "-y", ...args], { encoding: "utf8" });
 
+// 12-04: SFX Kit by Wyzowl (CC0, 320 designed WAVs with sync points, github.com/wyzowl/sfx-kit). The plugin directory takes no
+// audio files, so `--fetch` clones it on the user's machine (~67 MB); a cue may then name any of its ids ("whoosh-fast-soft").
+// Its t is the MOMENT on screen: the sound starts at t - sync.at, so its peak lands on the moment. Without the library the 12 formulas above still work.
+const KIT = process.env.SFX_KIT || join(homedir(), ".reelstyles", "sfx-kit");
+let lib;
+const library = () => lib ??= existsSync(join(KIT, "sounds.json"))
+  ? Object.fromEntries(JSON.parse(readFileSync(join(KIT, "sounds.json"), "utf8")).sounds.map(s => [s.id, s])) : {};
+
 export function build(cues, out, length) {
   if (!cues.length) throw new Error("no cues");
-  const parts = [], labels = [];
+  const parts = [], labels = [], inputs = [];
   cues.forEach((c, i) => {
-    const s = SOUNDS[c.s];
-    if (!s) throw new Error(`unknown sound "${c.s}" (have: ${Object.keys(SOUNDS).join(" ")})`);
+    const s = SOUNDS[c.s], k = !s && library()[c.s];
+    if (!s && !k) throw new Error(`unknown sound "${c.s}" (have: ${Object.keys(SOUNDS).join(" ")}${existsSync(KIT) ? " + the SFX Kit ids (--list)" : "; run --fetch for 320 more"})`);
     if (!(c.t >= 0 && c.t < length)) throw new Error(`cue ${i} time ${c.t} outside 0-${length}`);
-    const ms = Math.round(c.t * 1000), v = c.v ?? 0.7;
-    // aformat first: anoisesrc and aevalsrc start at different rates/layouts, amix needs one
-    parts.push(`${s[1]},aformat=sample_rates=48000:channel_layouts=stereo,volume=${v},adelay=${ms}|${ms}[c${i}]`);
+    const ms = Math.round(Math.max(0, c.t - (k ? k.sync.at : 0)) * 1000), v = c.v ?? 0.7;
+    let src = s?.[1];
+    if (k) { src = `[${inputs.length / 2}:a]anull`; inputs.push("-i", join(KIT, k.file)); }
+    // aformat first: anoisesrc, aevalsrc and the WAVs start at different rates/layouts, amix needs one
+    parts.push(`${src},aformat=sample_rates=48000:channel_layouts=stereo,volume=${v},adelay=${ms}|${ms}[c${i}]`);
     labels.push(`[c${i}]`);
   });
   // normalize=0 keeps each cue at its own volume; alimiter stops overlaps from clipping
   const graph = `${parts.join(";")};${labels.join("")}amix=inputs=${labels.length}:normalize=0:duration=longest,apad,atrim=0:${length},alimiter=limit=0.9[out]`;
-  const r = run(["-filter_complex", graph, "-map", "[out]", "-ar", "48000", out]);
+  const r = run([...inputs, "-filter_complex", graph, "-map", "[out]", "-ar", "48000", out]);
   if (r.status !== 0) throw new Error(r.stderr);
 }
 
@@ -63,17 +73,26 @@ function selfTest() {
   }
   let bad = false;
   try { build([{ t: 1, s: "nope" }], out, 2); } catch { bad = true; }
+  const k = Object.values(library())[0];   // with the SFX Kit fetched: a library cue mixes with a formula one
+  if (k) { build([{ t: 1, s: k.id }, { t: 1.5, s: "pop" }], out, 3);
+    const m = Number(/max_volume: (-?[\d.]+)/.exec(spawnSync("ffmpeg", ["-i", out, "-af", "volumedetect", "-f", "null", "-"], { encoding: "utf8" }).stderr)?.[1]);
+    if (!(m > -25)) throw new Error(`SFX Kit ${k.id} too quiet: ${m} dB`); }
   rmSync(dir, { recursive: true, force: true });
   if (!bad) throw new Error("unknown sound accepted");
   console.log(`ok: ${Object.keys(SOUNDS).length} sounds, 8 s, peak ${max} dB`);
 }
 
 const a = process.argv.slice(2);
-if (a[0] === "--list") for (const [k, [d, , use]] of Object.entries(SOUNDS)) console.log(`${k.padEnd(8)} ${d}s  ${use}`);
+if (a[0] === "--list") { for (const [k, [d, , use]] of Object.entries(SOUNDS)) console.log(`${k.padEnd(8)} ${d}s  ${use}`);
+  const L = Object.values(library());   // to choose well, read ${KIT}/GUIDE.md (on-screen moment -> sound) and catalogue.md
+  L.length ? L.forEach(k => console.log(`${k.id.padEnd(34)} ${k.duration}s  ${k.use_for.slice(0, 2).join(", ")}`)) : console.log("(run --fetch for the 320 SFX Kit sounds)"); }
+else if (a[0] === "--fetch") {   // SFX Kit by Wyzowl, CC0: https://github.com/wyzowl/sfx-kit
+  if (!existsSync(KIT)) { const r = spawnSync("git", ["clone", "-q", "--depth", "1", "https://github.com/wyzowl/sfx-kit", KIT], { stdio: "inherit" }); if (r.status) process.exit(1); }
+  console.log(`SFX Kit ready: ${Object.keys(library()).length} sounds in ${KIT} (CC0). Read GUIDE.md there to pick them.`); }
 else if (a[0] === "--test") selfTest();
 else {
   const li = a.indexOf("--length");
-  if (a.length < 4 || li < 0) { console.error("usage: sfx.mjs <cues.json> <out.wav> --length <s> | --list | --test"); process.exit(2); }
+  if (a.length < 4 || li < 0) { console.error("usage: sfx.mjs <cues.json> <out.wav> --length <s> | --list | --fetch | --test"); process.exit(2); }
   build(JSON.parse(readFileSync(a[0], "utf8")), a[1], Number(a[li + 1]));
   console.log(`wrote ${a[1]}`);
 }

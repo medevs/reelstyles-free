@@ -60,7 +60,10 @@ npx -y hyperframes@0.8.96 transcribe audio/voice.wav --json          # word-leve
 
 **Sound effects (built in, free).** A kit with its own `tools/score.sh` or `templates/foley.mjs` makes its sound itself; use that. For every other kit, `tools/sfx.mjs` makes every sound from code with ffmpeg, so there are no files to license. Give each film 1 sound per visible event: a card or object appears (`pop`, `paper`), the camera moves or a scene cuts (`whoosh`, `swish`), a number or title lands (`thud`, `impact`), a reveal (`riser` ending on it, then `chime`). Take the times from your timeline and the word timings. Leave the voice room: no more than 1 cue per second under narration, volume 0.3-0.5 there.
 
+For studio-quality sound, run `--fetch` once: it downloads SFX Kit by Wyzowl (320 designed sounds, CC0, about 67 MB, needs git) to `~/.reelstyles/sfx-kit`. Then a cue can name any of its ids, for example `pop-small-in`, `whoosh-medium-soft`, `notification-success-chime`, `data-countup-medium` or `cinematic-drum-big`. Pick them with `GUIDE.md` in that folder: it maps on-screen moments to sounds. A cue's `t` is the moment on screen, and the tool lines up each sound's peak with it. Prefer these over the 12 built-in sounds when the folder exists.
+
 ```sh
+node ../../tools/sfx.mjs --fetch                                 # once: the 320 SFX Kit sounds (CC0)
 node ../../tools/sfx.mjs --list                                  # the sounds and what each is for
 node ../../tools/sfx.mjs cues.json audio/sfx.wav --length 40     # cues.json: [{"t":1.2,"s":"pop","v":0.5}, ...]
 ```
