@@ -5,7 +5,7 @@
 //   node aroll.mjs place <cut.mp4> <inserts.json> <out.mp4>
 //
 // cut: drops retakes (a phrase said again right after: the LAST take stays), spoken restart markers ("cut that",
-//   "let me start again", "I messed up") and dead air (a pause over MAX_GAP becomes 2*PAD). cuts.json lists every removed
+//   "let me start again", "I messed up"), "um"/"uh" said on their own, and dead air (a pause over MAX_GAP becomes 2*PAD). cuts.json lists every removed
 //   span with its reason and text, so nothing is dropped silently; words.json = the transcript on the cut timeline.
 // place: inserts.json = [{"file":"insert1.mp4","at":4.2,"mode":"full"|"side"}]. "full" = the graphic fills the frame;
 //   "side" = the graphic shrinks to the left (16:9) or top (9:16) and the speaker gets the rest: they share no pixels, so a
@@ -17,10 +17,12 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
-export const MIN_INSERT = 2.5;
+export const MIN_INSERT = 2.5, OPEN_FACE = 3;
 export const MAX_GAP = 0.7, PAD = 0.2, BREATH = 0.5, SAME = 0.8, LOOKAHEAD = 2;
-const MARKER = /^(?:(?:oh|um|uh|ok|okay|sorry|wait|no|so)\s+)*(?:cut(?: that)?|scratch that|let me (?:start|try|do (?:that|it)) (?:again|over)|let'?s (?:start|try) (?:that )?again|i (?:screwed|messed) (?:that |it )?up(?: let'?s (?:restart|start again))?)$/;
-export const MARK_NEAR = 3;   // a restart phrase drops the phrase before it only when that one ended at most this many s before
+// 12-06 test: Parakeet hears "uh" as "a" ("is a no, wait, let me start that again"), and "sorry, again" restarts a line
+const MARKER = /^(?:(?:oh|um|uh|ah|a|er|hmm|ok|okay|sorry|wait|no|so)\s+)*(?:cut(?: that)?|scratch that|let me (?:start|try|do|say)(?: (?:that|it))? (?:again|over)|let'?s (?:start|try) (?:that )?again|sorry (?:one more time|again)|i (?:screwed|messed) (?:that |it )?up(?: let'?s (?:restart|start again))?)$/;
+const FILLER = /^(?:u+h*m+|u+h+|e+r+m*|h*m{2,}|a+h+)$/;   // um, uh, erm, hmm, ah: cut when said on their own
+export const MARK_NEAR = 3, BACK = 4, BACK_S = 15;   // a restart phrase drops the phrase before it only when that one ended at most this many s before
 
 const norm = t => t.toLowerCase().replace(/[^\p{L}\p{N}\s']/gu, " ").split(/\s+/).filter(Boolean);
 
@@ -31,11 +33,12 @@ export function words(j) {
 }
 
 // sentence-ish phrases: break at a pause over BREATH or after . ? !
+const isFill = w => FILLER.test(norm(w.text).join(" "));
 export function phrases(ws) {
   const out = [];
   for (const w of ws) {
-    const p = out.at(-1);
-    if (p && w.start - p.end <= BREATH && !/[.?!]$/.test(p.words.at(-1).text)) { p.words.push(w); p.end = w.end; }
+    const p = out.at(-1);   // a filler word is always its own phrase, so it can go without its neighbours
+    if (p && w.start - p.end <= BREATH && !/[.?!]$/.test(p.words.at(-1).text) && !isFill(w) && !isFill(p.words.at(-1))) { p.words.push(w); p.end = w.end; }
     else out.push({ start: w.start, end: w.end, words: [w] });
   }
   for (const p of out) p.text = p.words.map(w => w.text).join(" ");
@@ -60,9 +63,20 @@ export function same(a, b) {
 export function plan(ws, dur) {
   const ps = phrases(ws), drop = new Map();
   ps.forEach((p, i) => {
-    if (MARKER.test(norm(p.text).join(" "))) {
+    if (p.words.every(isFill)) { drop.set(i, "filler"); return; }
+    // the marker may close the false start in one breath ("The first mistake is, no, wait, let me start that again."):
+    // a phrase that ENDS in a marker after at most 8 words goes whole
+    const n = norm(p.text);
+    const k = n.findIndex((_, k) => k <= 8 && MARKER.test(n.slice(k).join(" ")));
+    if (k >= 0) {
       drop.set(i, "restart marker");
-      if (i > 0 && !drop.has(i - 1) && p.start - ps[i - 1].end <= MARK_NEAR) drop.set(i - 1, "retake");
+      if (k > 0) return;   // the false start was in this same phrase
+      // the take being redone: the phrase where the next line starts the same way (up to BACK phrases / BACK_S s back,
+      // "The fix is boring. Level everything... | Sorry, again. | The fix is boring: level..."), else the phrase just before
+      const prev = ps.slice(0, i).map((q, j) => j).filter(j => drop.get(j) !== "filler"), nx = ps[i + 1] && norm(ps[i + 1].text).slice(0, 3).join(" ");
+      const from = prev.slice(-BACK).find(j => p.start - ps[j].start <= BACK_S && nx && norm(ps[j].text).slice(0, 3).join(" ") === nx);
+      if (from !== undefined) { for (const j of prev) if (j >= from && !drop.has(j)) drop.set(j, "retake"); }
+      else { const j = prev.at(-1); if (j !== undefined && !drop.has(j) && p.start - ps[j].end <= MARK_NEAR) drop.set(j, "retake"); }
       return;
     }
     for (let j = i + 1; j < Math.min(ps.length, i + 1 + LOOKAHEAD); j++) {
@@ -133,6 +147,8 @@ export function checkInserts(list, D) {
     if (!(x.at >= 0)) throw new Error(`insert ${x.i}: at=${x.at} is before the start`);
     if (x.dur < MIN_INSERT) throw new Error(`insert ${x.i} (${x.file}) is ${x.dur.toFixed(1)} s: under ${MIN_INSERT} s nobody can read it; render it longer`);
     if (x.end > D + 0.05) throw new Error(`insert ${x.i} (${x.file}) runs to ${x.end.toFixed(2)} s but the video ends at ${D.toFixed(2)} s: start it earlier or render it shorter`);
+    // 12-06 test: a full card at 0.1 s hid the speaker for the whole hook
+    if (x.mode === "full" && x.at < OPEN_FACE) throw new Error(`insert ${x.i} is "full" at ${x.at} s: the first ${OPEN_FACE} s show the face; make it "side" or start it at ${OPEN_FACE} s or later`);
   }
   for (let k = 1; k < it.length; k++)
     if (it[k].at < it[k - 1].end - 0.01) throw new Error(`insert ${it[k].i} starts at ${it[k].at} s while insert ${it[k - 1].i} runs until ${it[k - 1].end.toFixed(2)} s: one graphic at a time`);

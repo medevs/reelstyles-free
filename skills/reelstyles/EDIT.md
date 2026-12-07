@@ -50,7 +50,9 @@ Read the kit's `FILM.md` rules and its STYLE.md. Then one row per insert in `edi
 seconds, the words it shows (from `words.json`), the kit template, mode.
 
 - Open on the strongest line, not a greeting: cut a "hi, welcome back" opening if the user agrees. A graphic of the
-  video's promise within the first 3 s (Shorts: within 1 s).
+  video's promise within the first 3 s (Shorts: within 1 s), in `side` or `over` mode: the face is what holds the
+  viewer in the first seconds, so the first 3 s never hide it (`place` refuses a `full` insert there).
+- Full-frame inserts are the bigger change: at most one a minute in long form (a 30 s clip gets one, not two).
 - One insert per idea worth seeing: a number, a list, a before/after, a name, a step. Never decoration: every insert
   shows a word that is said.
 - Density: long form, something on screen changes every 5-15 s (an insert, a side-by-side, a chapter card) and a bigger

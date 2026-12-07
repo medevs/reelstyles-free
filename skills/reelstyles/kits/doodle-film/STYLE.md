@@ -50,6 +50,12 @@ A line drawing itself on. A sheet folding into a thing (`fold` 0-1). Startle: ho
 - 9:16: re-zoom and re-stage (`sceneryV` in `templates/film-v.js`); the cat 250 world px from Pip.
 - `endCard(DUR - 2, DUR)` only when asked.
 
+## Shorts story rules (the judge's recurring defects, 2026-12-06)
+- **Hook (frame 0-1 s):** the topic is already happening on screen with its label: the action or the before/after contrast (the beam hitting the sky, the mug tower toppling with "2 MIN"). Never open on the hero standing next to a prop.
+- **Camera:** at least 3 different setups per film (low wide, high wide, over the shoulder or a foreground object). Never the same centred medium shot for more than 2 beats in a row.
+- **No empty band:** sky or wall with nothing in it stays under 20% of the frame; lower the horizon or move the action up into it.
+- **Payoff:** the last 2 s are one big visible win that answers the title (the whole sky floods blue, the clean room pulled back wide), held as the final picture. Never end on a side-note or a soft small moment.
+
 ## Files
 
 - 16:9: copy `templates/index.html` and `templates/film.js` to the kit root. 9:16: `templates/vertical.html` as `index.html`, `templates/film-v.js` as `film.js`. Edit `film.js`; keep `data-duration` (root and `<audio>`) equal to `DUR`.

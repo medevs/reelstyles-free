@@ -15,7 +15,7 @@ Kit folder: `kits/<id>/`. Aspects = the frame sizes the kit is tested in. Best f
 | `text-story` | Chat text story | Motion graphics | 16:9, 9:16 | money-disaster, pain-word-silent |
 | `cel-anime-80s` | Cel anime 80s | Cartoon | 16:9, 9:16 | animated-movie, pain-word-silent |
 
-## Not in this tier (130)
+## Not in this tier (133)
 
 These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_source=free-kit
 
@@ -38,7 +38,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `dataviz` | Data storytelling | Motion graphics | 16:9 |
 | `watercolor` | Watercolour brush | Painterly | 16:9, 9:16 |
 | `stained-glass` | Stained glass | Paper & print | 16:9 |
-| `art-deco` | Gilt | Paper & print | 16:9 |
+| `art-deco` | Gilt | Paper & print | 16:9, 9:16 |
 | `vox-collage` | Vox collage | Paper & print | 16:9, 9:16 |
 | `handdraw-story` | Handdraw story | Cartoon | 16:9 |
 | `blueprint` | Blueprint | Motion graphics | 16:9 |
@@ -58,7 +58,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `slide-explainer` | Slide Explainer | Motion graphics | 16:9 |
 | `swiss-motion` | Swiss Motion | Motion graphics | 16:9 |
 | `math-explainer` | Chalk Board | Motion graphics | 16:9 |
-| `vector-explainer` | Vector Explainer | Motion graphics | 16:9 |
+| `vector-explainer` | Vector Explainer | Motion graphics | 16:9, 9:16 |
 | `woodcut` | Woodcut | Paper & print | 16:9, 9:16 |
 | `pixel-rpg` | Ember Cart pixel RPG | Code art | 16:9 |
 | `ascii-crt` | Phosphor Terminal | Code art | 16:9 |
@@ -80,13 +80,13 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `iq-quiz-reels` | IQ quiz reels | Motion graphics | 9:16, 16:9 |
 | `flat-cosmic` | Flat Cosmic Explainer | Motion graphics | 16:9, 9:16 |
 | `marble-race` | Marble race simulation | Code art | 16:9 |
-| `legend-movie` | Animated legend movie | Painterly | 16:9 |
+| `legend-movie` | Animated legend movie | Painterly | 16:9, 9:16 |
 | `line-face-life` | Crude line-face life story | Cartoon | 16:9 |
 | `ranking-race` | Ranking Race | Motion graphics | 16:9, 9:16 |
 | `map-history` | Territory Map | Motion graphics | 16:9, 9:16 |
 | `horror-story` | Illustrated true-horror story | Cartoon | 16:9, 9:16 |
 | `legend-flip` | Legend Flip | Cartoon | 9:16 |
-| `object-metaphor` | Everyday-object money explainer | Cartoon | 16:9 |
+| `object-metaphor` | Everyday-object money explainer | Cartoon | 16:9, 9:16 |
 | `synthwave-drive` | Neon synthwave drive | Retro & internet | 16:9 |
 | `satisfying-loop` | Oddly satisfying 3D loops | 3D & cutaway | 16:9 |
 | `vaporwave` | Vaporwave dream | Retro & internet | 16:9 |
@@ -100,14 +100,14 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `paper-lantern` | Paper-cut lightbox | Paper & print | 16:9, 9:16 |
 | `y2k-chrome` | Y2K glossy chrome | Retro & internet | 16:9 |
 | `iso-pixel-city` | Isometric pixel city | Code art | 16:9, 9:16 |
-| `fantasy-atlas` | Fantasy atlas journey | Paper & print | 16:9 |
+| `fantasy-atlas` | Fantasy atlas journey | Paper & print | 16:9, 9:16 |
 | `felt-craft` | Felt and stitches | Craft | 16:9, 9:16 |
 | `vhs-infomercial` | 90s TV infomercial | Retro & internet | 16:9 |
 | `flow-field` | Flow-field particles | Code art | 16:9 |
 | `glitch-datamosh` | Glitch datamosh | Retro & internet | 16:9 |
 | `manga-panels` | Black-and-white manga | Cartoon | 16:9, 9:16 |
 | `scrapbook-sticker` | Scrapbook stickers | Craft | 16:9, 9:16 |
-| `deep-sea-glow` | Bioluminescent deep sea | Painterly | 16:9 |
+| `deep-sea-glow` | Bioluminescent deep sea | Painterly | 16:9, 9:16 |
 | `celestial-atlas` | Celestial atlas | Paper & print | 16:9 |
 | `memphis-flat` | Flat big-limb illustration | Cartoon | 16:9 |
 | `zdog-toy` | Round pseudo-3D toy | Cartoon | 16:9 |
@@ -131,7 +131,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `timeline-evolution` | Evolution timeline | Motion graphics | 16:9, 9:16 |
 | `evidence-board` | Evidence board | Paper & print | 16:9, 9:16 |
 | `stick-fight` | Stick fight | Cartoon | 16:9 |
-| `asmr-cartoon` | ASMR care cartoon | Cartoon | 16:9 |
+| `asmr-cartoon` | ASMR care cartoon | Cartoon | 16:9, 9:16 |
 | `cozy-room` | Cozy room loop | Painterly | 16:9, 9:16 |
 | `infinite-zoom` | Infinite zoom | Cartoon | 16:9 |
 | `sketch-to-color` | Sketch to Color | Painterly | 9:16, 1:1 |
@@ -151,3 +151,6 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `handheld-pixel` | Handheld Pixel | Retro & internet | 16:9, 9:16 |
 | `tarot-deck` | Tarot Deck | Paper & print | 16:9, 9:16 |
 | `bauhaus-poster` | Bauhaus Poster | Paper & print | 16:9, 9:16 |
+| `storybook-intro` | Storybook curtain intro | Intros & logo reveals | 16:9, 9:16 |
+| `logo-reveal-light` | logo-reveal-light | Intros & logo reveals | 16:9, 9:16 |
+| `pastel-intro-outro` | pastel-intro-outro | Intros & logo reveals | 16:9 |
