@@ -152,9 +152,9 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `tarot-deck` | Tarot Deck | Paper & print | 16:9, 9:16 |
 | `bauhaus-poster` | Bauhaus Poster | Paper & print | 16:9, 9:16 |
 | `storybook-intro` | Storybook curtain intro | Intros & logo reveals | 16:9, 9:16 |
-| `logo-reveal-light` | logo-reveal-light | Intros & logo reveals | 16:9, 9:16 |
-| `pastel-intro-outro` | pastel-intro-outro | Intros & logo reveals | 16:9, 9:16 |
-| `gaming-logo-sting` | gaming-logo-sting | Intros & logo reveals | 16:9, 9:16 |
-| `podcast-opener` | podcast-opener | Intros & logo reveals | 16:9, 9:16 |
-| `window-types` | window-types | Cartoon | 9:16 |
+| `logo-reveal-light` | Logo Reveal Light | Intros & logo reveals | 16:9, 9:16 |
+| `pastel-intro-outro` | Pastel Intro & Outro | Intros & logo reveals | 16:9, 9:16 |
+| `gaming-logo-sting` | Gaming Logo Sting | Intros & logo reveals | 16:9, 9:16 |
+| `podcast-opener` | Podcast Opener | Intros & logo reveals | 16:9, 9:16 |
+| `window-types` | Window Types | Cartoon | 9:16 |
 | `ink-cinema` | Ink Cinema | Cartoon | 16:9, 9:16 |
