@@ -15,7 +15,7 @@ Kit folder: `kits/<id>/`. Aspects = the frame sizes the kit is tested in. Best f
 | `text-story` | Chat text story | Motion graphics | 16:9, 9:16 | money-disaster, pain-word-silent |
 | `cel-anime-80s` | Cel anime 80s | Cartoon | 16:9, 9:16 | animated-movie, pain-word-silent |
 
-## Not in this tier (133)
+## Not in this tier (137)
 
 These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_source=free-kit
 
@@ -51,7 +51,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `rubber-hose` | Rubber hose | Cartoon | 16:9 |
 | `brand-film` | Hollow Light | Launch & product | 16:9 |
 | `risograph` | Risograph | Paper & print | 16:9, 9:16 |
-| `hologram-hud` | Hologram HUD | Code art | 16:9 |
+| `hologram-hud` | Hologram HUD | Code art | 16:9, 9:16 |
 | `corporate-premium` | Corporate Premium | Motion graphics | 16:9 |
 | `shadow-puppet` | Shadow puppet | Paper & print | 16:9, 9:16 |
 | `spy-titles` | Spy Titles | Launch & product | 16:9 |
@@ -61,17 +61,17 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `vector-explainer` | Vector Explainer | Motion graphics | 16:9, 9:16 |
 | `woodcut` | Woodcut | Paper & print | 16:9, 9:16 |
 | `pixel-rpg` | Ember Cart pixel RPG | Code art | 16:9 |
-| `ascii-crt` | Phosphor Terminal | Code art | 16:9 |
-| `three-procedural` | Toy studio | 3D & cutaway | 16:9 |
+| `ascii-crt` | Phosphor Terminal | Code art | 16:9, 9:16 |
+| `three-procedural` | Toy studio | 3D & cutaway | 16:9, 9:16 |
 | `brand-world-3d` | Brand World 3D | 3D & cutaway | 16:9, 9:16 |
 | `tilt-shift` | Tilt-shift town | 3D & cutaway | 16:9 |
-| `game-trailer` | Arena Zero | 3D & cutaway | 16:9 |
+| `game-trailer` | Arena Zero | 3D & cutaway | 16:9, 9:16 |
 | `music-video` | Beat Plates | Music & lyric | 16:9, 9:16 |
 | `lyric-karaoke` | Lyric karaoke | Music & lyric | 16:9, 9:16 |
 | `paper-popup` | Paper pop-up | Paper & print | 16:9, 9:16 |
 | `shader-art` | Shader art | Code art | 16:9, 9:16 |
 | `particle-type` | Particle type | Code art | 16:9, 9:16 |
-| `pictogram-motion` | Pictogram Motion | Motion graphics | 16:9 |
+| `pictogram-motion` | Pictogram Motion | Motion graphics | 16:9, 9:16 |
 | `motion-cards` | Motion Cards | Motion graphics | 16:9 |
 | `arch-diagram` | Arch diagram | Motion graphics | 16:9 |
 | `lowpoly-island` | Low-poly island | 3D & cutaway | 16:9, 9:16 |
@@ -89,29 +89,29 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `object-metaphor` | Everyday-object money explainer | Cartoon | 16:9, 9:16 |
 | `synthwave-drive` | Neon synthwave drive | Retro & internet | 16:9 |
 | `satisfying-loop` | Oddly satisfying 3D loops | 3D & cutaway | 16:9 |
-| `vaporwave` | Vaporwave dream | Retro & internet | 16:9 |
+| `vaporwave` | Vaporwave dream | Retro & internet | 16:9, 9:16 |
 | `anime-sky` | Painted anime sky | Painterly | 16:9, 9:16 |
 | `origami` | Origami fold | Craft | 16:9, 9:16 |
 | `voxel-diorama` | Voxel diorama | 3D & cutaway | 16:9 |
 | `blocky-avatar` | Blocky avatar game | 3D & cutaway | 16:9, 9:16 |
 | `globe-arcs` | Glowing globe arcs | 3D & cutaway | 16:9 |
-| `liminal-tape` | Liminal camcorder tape | Retro & internet | 16:9 |
+| `liminal-tape` | Liminal camcorder tape | Retro & internet | 16:9, 9:16 |
 | `neon-sign` | Neon sign night | Retro & internet | 16:9, 9:16 |
 | `paper-lantern` | Paper-cut lightbox | Paper & print | 16:9, 9:16 |
 | `y2k-chrome` | Y2K glossy chrome | Retro & internet | 16:9 |
 | `iso-pixel-city` | Isometric pixel city | Code art | 16:9, 9:16 |
 | `fantasy-atlas` | Fantasy atlas journey | Paper & print | 16:9, 9:16 |
 | `felt-craft` | Felt and stitches | Craft | 16:9, 9:16 |
-| `vhs-infomercial` | 90s TV infomercial | Retro & internet | 16:9 |
+| `vhs-infomercial` | 90s TV infomercial | Retro & internet | 16:9, 9:16 |
 | `flow-field` | Flow-field particles | Code art | 16:9 |
 | `glitch-datamosh` | Glitch datamosh | Retro & internet | 16:9 |
 | `manga-panels` | Black-and-white manga | Cartoon | 16:9, 9:16 |
 | `scrapbook-sticker` | Scrapbook stickers | Craft | 16:9, 9:16 |
 | `deep-sea-glow` | Bioluminescent deep sea | Painterly | 16:9, 9:16 |
-| `celestial-atlas` | Celestial atlas | Paper & print | 16:9 |
+| `celestial-atlas` | Celestial atlas | Paper & print | 16:9, 9:16 |
 | `memphis-flat` | Flat big-limb illustration | Cartoon | 16:9 |
 | `zdog-toy` | Round pseudo-3D toy | Cartoon | 16:9 |
-| `retro-desktop` | Retro desktop story | Retro & internet | 16:9 |
+| `retro-desktop` | Retro desktop story | Retro & internet | 16:9, 9:16 |
 | `microgame` | Microgame frenzy | Retro & internet | 16:9 |
 | `physics-type` | Physics typography | Code art | 16:9 |
 | `art-nouveau` | Art nouveau poster | Paper & print | 16:9, 9:16 |
@@ -121,10 +121,10 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `cross-stitch` | Cross-stitch embroidery | Craft | 16:9, 9:16 |
 | `charcoal-sketch` | Charcoal drawing | Painterly | 16:9, 9:16 |
 | `pointillism` | Pointillist dots | Painterly | 16:9, 9:16 |
-| `pen-plotter` | Pen-plotter drawing | Code art | 16:9 |
+| `pen-plotter` | Pen-plotter drawing | Code art | 16:9, 9:16 |
 | `reaction-diffusion` | Living Turing patterns | Code art | 16:9 |
-| `paper-marbling` | Paper marbling | Code art | 16:9 |
-| `topo-contour` | Topographic contours | Code art | 16:9 |
+| `paper-marbling` | Paper marbling | Code art | 16:9, 9:16 |
+| `topo-contour` | Topographic contours | Code art | 16:9, 9:16 |
 | `tier-list` | Tier list ranking | Motion graphics | 16:9, 9:16 |
 | `would-you-rather` | Would you rather | Motion graphics | 16:9, 9:16 |
 | `money-growth` | Money growth chart | Motion graphics | 16:9, 9:16 |
@@ -153,4 +153,8 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `bauhaus-poster` | Bauhaus Poster | Paper & print | 16:9, 9:16 |
 | `storybook-intro` | Storybook curtain intro | Intros & logo reveals | 16:9, 9:16 |
 | `logo-reveal-light` | logo-reveal-light | Intros & logo reveals | 16:9, 9:16 |
-| `pastel-intro-outro` | pastel-intro-outro | Intros & logo reveals | 16:9 |
+| `pastel-intro-outro` | pastel-intro-outro | Intros & logo reveals | 16:9, 9:16 |
+| `gaming-logo-sting` | gaming-logo-sting | Intros & logo reveals | 16:9, 9:16 |
+| `podcast-opener` | podcast-opener | Intros & logo reveals | 16:9, 9:16 |
+| `window-types` | window-types | Cartoon | 9:16 |
+| `ink-cinema` | Ink Cinema | Cartoon | 16:9, 9:16 |
