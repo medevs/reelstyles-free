@@ -15,7 +15,7 @@ Kit folder: `kits/<id>/`. Aspects = the frame sizes the kit is tested in. Best f
 | `text-story` | Chat text story | Motion graphics | 16:9, 9:16 | money-disaster, pain-word-silent |
 | `cel-anime-80s` | Cel anime 80s | Cartoon | 16:9, 9:16 | animated-movie, pain-word-silent |
 
-## Not in this tier (137)
+## Not in this tier (143)
 
 These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_source=free-kit
 
@@ -103,7 +103,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `fantasy-atlas` | Fantasy atlas journey | Paper & print | 16:9, 9:16 |
 | `felt-craft` | Felt and stitches | Craft | 16:9, 9:16 |
 | `vhs-infomercial` | 90s TV infomercial | Retro & internet | 16:9, 9:16 |
-| `flow-field` | Flow-field particles | Code art | 16:9 |
+| `flow-field` | Flow-field particles | Code art | 16:9, 9:16 |
 | `glitch-datamosh` | Glitch datamosh | Retro & internet | 16:9 |
 | `manga-panels` | Black-and-white manga | Cartoon | 16:9, 9:16 |
 | `scrapbook-sticker` | Scrapbook stickers | Craft | 16:9, 9:16 |
@@ -122,7 +122,7 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `charcoal-sketch` | Charcoal drawing | Painterly | 16:9, 9:16 |
 | `pointillism` | Pointillist dots | Painterly | 16:9, 9:16 |
 | `pen-plotter` | Pen-plotter drawing | Code art | 16:9, 9:16 |
-| `reaction-diffusion` | Living Turing patterns | Code art | 16:9 |
+| `reaction-diffusion` | Living Turing patterns | Code art | 16:9, 9:16 |
 | `paper-marbling` | Paper marbling | Code art | 16:9, 9:16 |
 | `topo-contour` | Topographic contours | Code art | 16:9, 9:16 |
 | `tier-list` | Tier list ranking | Motion graphics | 16:9, 9:16 |
@@ -158,3 +158,9 @@ These styles come with ReelStyles Full: https://reelstyles.com/pricing?utm_sourc
 | `podcast-opener` | Podcast Opener | Intros & logo reveals | 16:9, 9:16 |
 | `window-types` | Window Types | Cartoon | 9:16 |
 | `ink-cinema` | Ink Cinema | Cartoon | 16:9, 9:16 |
+| `line-art-village` | Line-art village | Paper & print | 16:9, 9:16 |
+| `ui-morph` | UI Morph | Motion graphics | 16:9, 9:16 |
+| `app-screencast` | App Screencast | Launch & product | 16:9, 9:16 |
+| `motion-showreel` | Motion Showreel | Motion graphics | 16:9, 9:16 |
+| `sand-art` | sand-art | Painterly | 16:9, 9:16 |
+| `era-shift` | Era Shift | Painterly | 16:9 |
