@@ -3,6 +3,8 @@
 _Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here.
 Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
 
+**Story films with a cast** (characters acting, 7 places, camera moves, cuts, word-level subtitles, 30-60 s): read `STORY.md` (STORY PACK: `templates/story.html` + `templates/story-v.js`).
+
 Shared rules: `../FILM.md`, `../REVIEW.md`. Renderer: `hyperframes@0.8.96`. A frame is a pure function of film time `t` (`hash()`, `mulberry32`, never `Math.random`/`Date`).
 
 ## Look
@@ -47,11 +49,11 @@ Typing dots that stop and restart · a long pause then a one-word reply · a rea
 - Never copy a real messenger's colours, chrome or emoji. Card `sub` at most 30 characters; root `data-duration` = `STORY.dur`; the card runs to `dur`.
 
 ## Vertical 9:16 (phone Shorts)
-`templates/vertical.html` + `templates/film-v.js` ("The tap", 35 s, actions speak louder than words): the phone is the hero (engine/safe.js tracks it every frame), whole, 30-60% of the frame height; the chat floats in 64 px bubbles.
-Three layouts per shot, set by `shot(t0, t1, scene, L, sx, o)` in film-v.js:
+`templates/vertical.html` + `templates/film-v.js` ("The tap", 35 s, actions speak louder than words): the phone is the hero (engine/safe.js tracks it every frame), whole, 25-45% of the frame height on at least 70% of the film with the place around it, over 60% on at most 20% (owner 12-11: wide shots carry the film;
+`tools/layout-check.mjs` fails a too-zoomed film); the chat floats in 64 px bubbles. Three layouts per shot, set by `shot(t0, t1, scene, L, sx, o)` in film-v.js:
 - `T` chat on top (y 270-970), the phone standing below it (bottom at y 1650, zoom 1.32).
 - `B` a 72 px headline caption in the band y 270-500 (`caption: { text }`, placed by `labelY()`), the phone under it, the chat below (y 1190-1750).
-- `N` close beat on the phone alone (zoom 2.3, <= 60% of the height), caption above; its own screen is readable here. One or two per film.
+- `N` close beat on the phone alone (zoom 2.3, a short beat: close shots stay under 20% of the film), caption above; its own screen is readable here. One or two per film.
 Five places: `desk`, `bedside`, `kitchen`, `hall` (front door, `open: 0-1` ajar, coat hooks, console table, key bowl, sconce), `sofa` (sofa behind, side table, remote, glass, floor lamp, TV flicker). Each shot <= 2 s and changes place, layout, side (`set: { flip: true }`) or grade.
 Twist cards <= 2 s each (a 4 s card is the same picture on three 1-s stills: split it in two cards, the second in another colour). `endCard(DUR - 2, DUR, [...])` over a last shot that keeps moving.
 
@@ -63,6 +65,7 @@ Twist cards <= 2 s each (a 4 s card is the same picture on three 1-s stills: spl
 - Messages after `dur` still show their typing dots (the demo ends on "me typing" under the end card).
 
 ## Files
+- STORY PACK: `templates/story.html` + `templates/story-v.js` ("Ben's first text", 36 s; frosted glass chat slab, lit phone foreground, lock-screen time jumps), `engine/story.js`, `characters/cast.js`, `sets/places.js`; steps and the function table in `STORY.md`.
 - `templates/index.html` (16:9) + `templates/film.js` (the starter, "Juno and the studio door"), or `templates/vertical.html` + `templates/film-v.js` (9:16), copied as `index.html` + `film.js` to the folder root next to `engine/`, `sets/`, `fonts/`, `tools/`.
   Load order: gsap, `engine/runtime.js`, `engine/safe.js`, `engine/look.js`, `sets/props.js`, `sets/scenes.js`, `engine/chat.js`, `film.js`.
 - `look-test/h/`: proof film "The cat" (desk, kitchen, desk close, bedside, card).

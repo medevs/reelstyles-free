@@ -1,8 +1,8 @@
 {
   "id": "doodle-film",
   "name": "Doodle film",
-  "version": "1.1.0",
-  "description": "A scored mini story drawn in one pen and a pack of markers: wobbly line-boil strokes, loose marker fills that miss the outline, cream paper grain, a round-headed kid, a cat and a falling spark.",
+  "version": "1.2.1",
+  "description": "A scored mini story drawn in one pen and a pack of markers: wobbly line-boil strokes, loose marker fills that miss the outline, cream paper grain, a round-headed kid, a cat and a falling spark. Story pack: 5 acting characters (child, woman, man, elder, cat), 7 places, camera sizes, moves and cuts from one shot list, word subtitles and a score with effects.",
   "family": "hand-drawn",
   "dim": "2d",
   "status": "ready",
@@ -24,7 +24,8 @@
     }
   ],
   "read_first": [
-    "STYLE.md"
+    "STYLE.md",
+    "STORY.md"
   ],
   "entry": "TEMPLATES.md"
 }

@@ -3,6 +3,8 @@
 _Plugin edition: files named under engine/, characters/, sets/, tools/ and fonts/ are not included, and shell checks such as render.sh and vcheck.sh do not exist here.
 Write the helper you need, write out the starter files from TEMPLATES.md, render with the shared RENDER.md steps and check stills with REVIEW.md._
 
+**Story films (30-60 s, a cast of four that acts, 6 places with parallax, camera moves, cuts, word subtitles, sound): read [STORY.md](STORY.md)** and start from `templates/story.html` + `templates/story-v.js`.
+
 ## Essence
 
 Hand-painted late-80s TV/OVA animation, replayed from a videotape. Four layers, and the contrast between them is the look:
@@ -10,16 +12,19 @@ Hand-painted late-80s TV/OVA animation, replayed from a videotape. Four layers, 
 1. **Painted background**: airbrushed gradients, lit windows, wet ground. Painted once at load, then only slid sideways.
 2. **Cel** (people, vehicles, props): flat fills, a **hard-edged** shadow crescent, a hard highlight crescent, a thin neon rim, a **coloured** outline (never pure black). Stepped on twos (12 fps).
 3. **Light**: signs, headlamps, tail lights and title letters glow *through* the picture (additive), with bloom and halation.
-4. **Tape**: chroma bleed, scanlines, vignette, faint noise, an occasional tracking-noise burst. Subtitles sit on top of the grade.
+4. **Tape**: chroma bleed, scanlines, vignette, noise, an occasional tracking-noise burst. On a phone the faint 16:9 grade vanishes: vertical story films set `Object.assign(TAPE, TAPE_STRONG)` (engine/post.js: heavier scanlines, colour smear, line wobble, head-switching band).
+   Subtitles sit on top of the grade.
 
 If it looks like a modern digital anime, a layer is missing. It is not moe (huge round irises), not vector clip-art (uniform black lines, gradients inside shapes), not film (no scratches or gate weave: this is tape).
 
 ## Materials
 
+- **Story cast** (`characters/cast.js`): child Kai, woman Rei (the courier, coral jacket), man Goro (noodle cook), elder Grandma Fumi; every face is the 80s design below, with acting and faces in `ACT` / `FACE` (STORY.md).
 - **Cel** = `cel(path, {fill, sh, hi, rim, line})` in `engine/cel.js`. Shading is automatic: clip to the shape, fill (shape minus the shape nudged toward the light). No gradients inside a cel shape. One exception: eye irises (a painted gradient with a reflection).
 - **Outlines** 2.5-4 px at 1080p, a dark version of the fill (skin: warm brown, hair: deep indigo, coat: wine).
 - **People**: long egg face, almond eye with a thick upper lash line and a short outward flick, tall layered iris with two highlights, thin brows, one faint blush, hair in overlapping locks with sharp uneven tips and an "angel ring" highlight. Hair and scarf are ribbons driven by a travelling sine.
-- **Backgrounds**: three plates (far skyline, mid shopfronts, wet road) that slide at three speeds. The road is the mid plate flipped, blurred and streaked, plus live sign spill and ripples.
+- **Backgrounds**: airbrushed building plates from `paintBuilding()` (sets/places.js: gradient body, side face, sky rim, haze, irregular lit windows, roof tanks), never flat blocks with a square window grid; wet ground mirrors the row above it.
+  In the 16:9 city: three plates (far skyline, mid shopfronts, wet road) that slide at three speeds. The road is the mid plate flipped, blurred and streaked, plus live sign spill and ripples.
 - **Light**: every sign is a dark plate + neon tube + backlit letters with a flicker; headlight and tail-light are additive.
 
 ## Palette
@@ -106,8 +111,8 @@ Feet on visible ground, faces and text inside the safe area. Frame 0 is mid-acti
 **Layout rules**
 - **Bands, not a letterbox.** Stack the plates: far skyline and sky on top (`farPlate` drawn at scale 1.4), shopfronts and signs in the middle (`midPlate`/`signs` at scale 1.25), wet road in the bottom third (`slide(ROAD, ...)` at scale about 2.1, blurred 5 px).
   The sample's `vcity()` does this; reuse it.
-- **Subject big and low-centre (2026-10-25, layout guard).** MED: the rider at scale 1.95 with the ground line at y 1790 (hero 1220 px = 63%, head top about y 570, the bike ends may run off the frame); BIG: scale 2.35, ground y 2000. Camera about [540, 960, 1.0-1.05], so world = screen.
-  Close-ups: one eye at scale 1.9 (about 720 px wide), brow and fringe above, cheek below; the tape, watch or deck as the key object (>= 384 px tall).
+- **Wide first (owner 2026-12-11, replaces the 10-25 "big and low-centre" 63% numbers).** The whole character at 25-45% of the frame height, feet on the visible ground, the place around it; story films get this from `SIZES` in `engine/story.js` (wide 30%, full 35%, two 33%, medium 41%, close/ecu only as short beats).
+  In `film-v.js` the rider is MED scale 1.4 (ground y 1790, ~45%) and BIG 1.8 for a medium-wide beat. Close-ups: one eye at scale 1.9, or the tape, watch or deck as the key object (>= 384 px tall), at most 20% of the film.
 - **Camera uses the height.** A slow push (zoom 1.0 to 1.05) with a small tilt (cy 960 to 945) per 2 s picture; tilt from the cheek up to the eye on the close-up. Keep `cy + 960 / zoom <= 1920` and `cy - 960 / zoom >= 0` so the view never leaves the painted world (a black band appears otherwise).
 - **Fill the height with light, not empty colour.** Searchlight beams (`searchlight()`), long wobbling sign reflections and lane dashes on the road, rain with about twice the 16:9 drop count, a rain drop and a hard shadow plane on the cheek, hair ring highlights above the headset.
 - **Type.** Subtitles (`sub()`) are 72 px (`SUBBOX.size`) on a dark tape plate, placed above the rider's head by the engine (`labelY`, x 108-918): keep them at about 3 words. A title card belongs in a close-up shot with a key object, never alone (every frame needs a tracked hero or key object).

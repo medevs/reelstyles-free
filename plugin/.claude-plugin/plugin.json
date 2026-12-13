@@ -1,6 +1,6 @@
 {
   "name": "reelstyles-free",
-  "version": "2026.12.12",
+  "version": "2026.12.13",
   "description": "Free video style kits for Claude Code. Pick a style, give Claude a topic, and it animates the film in code and renders an MP4 on your computer with HyperFrames.",
   "author": {
     "name": "ReelStyles",
@@ -8,6 +8,5 @@
   },
   "homepage": "https://reelstyles.com",
   "repository": "https://github.com/reelstyles/reelstyles-free",
-  "license": "MIT",
-  "icon": ".claude-plugin/icon.png"
+  "license": "MIT"
 }

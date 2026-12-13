@@ -6,6 +6,10 @@ Write the helper you need, write out the starter files from TEMPLATES.md, render
 A launch film where software is the star. Near-black navy stage, hairline grid, raised navy surfaces with a 2 px hairline border, one mint accent, UI that snaps on the beat, a giant number. Every shot is a lit place seen through a moving camera.
 Not a glass render, a real-OS screencast, a scanline HUD or a chart film.
 
+## Story films (STORY.md)
+For 30-60 s stories with acting people, real places, camera moves, cuts, subtitles and sound, read [STORY.md](STORY.md).
+It covers the cast (`characters/people.js`: child, woman, man, elder), 6 more places (home, street, park, school/office/audience, house at night, shop/bus), and `engine/story.js` (shot sizes, moves, cuts, word-level subtitles). It is driven by one shot list in `templates/story-v.js`.
+
 ## Look
 - Every shot is a full set from `PLACE.stage()`, `PLACE.room()` or `PLACE.hall()` (sets/places.js): back wall or horizon in the far layer, a perspective grid floor with a light pool, 3+ props on the sides, a soft near layer at the bottom corners. The centre (x 300-780) stays free for the subject.
   Frame 0 is already the whole lit set.
@@ -34,7 +38,8 @@ Not a glass render, a real-OS screencast, a scanline HUD or a chart film.
 - UI pieces: `DK.win()` window cards, `dk-pill acc` buttons, `dk-num` giant number, `dk-label` mono labels, `dk-sweep` light band, `DK.rng(seed)` for generated piles.
 
 ## Camera and motion
-- Default: wide or medium-wide. Subject feet at screen y 1560 with `DKL.aimY(feetY, s)`, hero scale 0.66-0.8 at zoom 0.86-1.0, so the hero is 15-45% of the frame, the floor under it and the set plus label band above. Close-ups are short beats.
+- Default: wide. Subject feet at screen y 1560-1600 with `DKL.aimY(feetY, s)`, hero scale 0.66-0.8 at zoom 0.86-1.0, so the whole character is 25-45% of the frame height with the place around it, the floor under it and the set plus label band above, on at least 70% of the film (owner 12-11: the character can be smaller, the scene shows more).
+  Close-ups (over 60%) are short beats, at most 20% of the film. `tools/layout-check.mjs` fails a film that breaks either.
 - Every picture moves: `DKL.move(kind, x, y, s)` gives `push`, `pull`, `pan`, `panL`, `crane`, `drift`. `DKL.frame(t, {cam, grade, place})` drives the camera and the parallax (far 0.5x, near 1.4x), light, air and grain every frame.
 - A new picture every 2 s (`keys(0, 2.0, list)`): neighbouring pictures change place, zoom or angle, and pose.
 
@@ -53,7 +58,15 @@ Not a glass render, a real-OS screencast, a scanline HUD or a chart film.
 - A tracked element under 25% opacity is not measured: start fades at 30%.
 - Keep `data-duration` on `#dk-stage` equal to the film's duration.
 
+## Vertical pitfalls
+- A crop is the failure on a phone: wides carry the film, the character whole at 25-45% of the frame height and the place readable around them; `xclose`/`close` shots are 1-2 s beats.
+- People and props stay 65 px inside the left, right and top edges at every point of a camera move; the story engine slides the camera to keep the cast inside x 90-990.
+- A lying character is small: make a standing one the focus of that shot (the hero is never under 25%).
+- Subtitles live in the band y 270-500 above the heads; keep stage-screen text below y 390 of the screen and hide it on medium and close shots (the demo does both in `each()`), so the two never overlap.
+- Never a black dip: `dip` goes through navy blue, and flashes last 0.16 s.
+
 ## Files
+- 9:16 story (STORY.md): `cp templates/story.html index.html && cp templates/story-v.js film.js`; the shot list drives everything (data-duration = the sum of the shot durs). The kit root holds this demo (`out.mp4`, sound `audio/mix.wav`, timings `audio/words.json`).
 - 9:16 (1080x1920): `cp templates/vertical.html index.html && cp templates/film-v.js film.js`, edit `film.js` (`DUR` = `data-duration`).
   Load order: gsap, `engine/dk.js`, `engine/dk-v.js`, `engine/safe.js` (layout guard), `engine/look.js` + `engine/look.css` (grade, light, layers, air, grain, camera), `sets/props.js`, `sets/places.js`, `characters/cast.js`, `film.js`.
 - `templates/film-v.js` is a short worked example: three places, a grade turn, the click, the number. Change the story, keep the shape.

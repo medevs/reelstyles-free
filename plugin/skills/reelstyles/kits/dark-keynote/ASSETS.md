@@ -13,5 +13,6 @@ The kit is licensed to you under the ReelStyles terms (make your own videos, com
 | `fonts/JetBrainsMono-500.woff2` | JetBrains Mono, SIL OFL 1.1 (`LICENSES/JetBrainsMono-OFL.txt`, also `fonts/jetbrains-mono-LICENSE.txt`) |
 | gsap (jsDelivr, not bundled) | GreenSock standard licence, free incl. commercial |
 | HyperFrames (via npx, not bundled) | Apache-2.0, HeyGen |
+| `audio/words.json` | word timings of that voice (made with `hyperframes transcribe`), ReelStyles original |
 
-No images, music or third-party code are included. `lemo-opuscar-MIT.txt` is kept as the notice for the MIT source whose style grammar inspired this kit.
+No images or third-party code are included; the only sound is the demo mix above. `lemo-opuscar-MIT.txt` is kept as the notice for the MIT source whose style grammar inspired this kit.

@@ -38,9 +38,14 @@ Caveat bold (`fonts/`), only through `say(str, opts)`: a loose paper plate tilte
 
 - `shot(t0, t1, draw, title, cam)`, shots tile `0..DUR`, one shot per 2 s. Every shot uses a move: `camPush(x, y, z0, z1, t0, t1, dx, dy)`, `camPan(x0, x1, y, z, t0, t1)`, `camCrane(x, y0, y1, z0, z1, t0, t1)`, `camDrift(x, y, z, t0, t1)`. Neighbours differ in framing.
 - 16:9 zoom with Pip at `s: 1.2`: wide 1.05-1.15 (hero about 42%), medium-wide 1.25-1.35 (about 50%), close 1.5 only as a short beat. Floor at y 860: camera y 600-690.
-- 9:16 zoom: wide 2.45-2.6, medium 2.55-2.75, close 2.95-3.05. `camY(groundWorldY, zoom, feetScreenY)` in `templates/film-v.js`.
+- 9:16 zoom (Pip at `s: 1`, measured by `tools/layout-check.mjs` 12-13): wide 1.75-2.0 (hero about 35-40%), medium 2.0-2.3, a slow push to 2.3 at most on a last beat; a real close-up (over 60%) only as a 1-2 s beat, at most 20% of the film.
+  Story films set the zoom for you from the shot size (`STORY.md`). `camY(groundWorldY, zoom, feetScreenY)` in `templates/film-v.js`.
 - Timing: `EZ.io`, `EZ.back` (pops), `spring(t, k, z)`, `seg`, `lerp`. Idle life always runs.
 - Cuts are hard cuts. The scribble wipe only on a chapter change, under 0.3 s.
+
+## Story films (characters that act, places, camera, cuts, sound)
+
+For a 30-60 s story with several characters, read **`STORY.md`**: one SHOT LIST in `templates/story-v.js` drives the cast (`characters/actors.js`: pip, june, otto, nana, dot, 20 acts, 8 faces, held props), 7 places (`sets/places.js`: home, street, park, school, night, shop, bus, each in 3+ depth layers with time-of-day light), the camera (sizes establish → xclose, over the shoulder; push, pull, pan, tilt, truck, shake, rack focus) and the cuts (hard, match, whip, smash, flash, dip, time-jump card), word subtitles from voice timings, and `tools/story-score.sh` for music and effects.
 
 ## Native moves
 
@@ -52,7 +57,8 @@ The cat reacting a beat late. Grade turning from `rain` to `golden`.
 - Frame 0 is a full, lit set with the hero already in it: never build the set on with `p`, never open on paper.
 - Light: one source per shot, inside or just outside the frame (lamp, lamp post, sun, window). Two glows read as murky.
 - Doodles, plates and foreground never touch the hero's face or body: recipes keep the foreground 380 px off `hero`; pass it.
-- Hero 40-55% of the frame height, feet on the floor, nothing cut by an edge. The key object at least 12% of the frame.
+- Framing (owner 12-11, 9:16 and 16:9): wides carry the film, the hero WHOLE at 25-45% of the frame height with feet on the floor and the place around him on at least 70% of the film; close-ups (over 60%) at most 20% of the film, as 1-2 s beats. Nothing cut by an edge.
+  The key object at least 12% of the frame. `tools/layout-check.mjs` fails a film zoomed in longer.
 - 9:16: re-zoom and re-stage (`sceneryV` in `templates/film-v.js`); the cat 250 world px from Pip.
 - `endCard(DUR - 2, DUR)` only when asked.
 

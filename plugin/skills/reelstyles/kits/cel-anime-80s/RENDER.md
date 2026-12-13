@@ -78,3 +78,16 @@ bash tools/vcheck.sh out.mp4                  # must print "vcheck: pass": holds
 
 Edit `film.js` (the sample is 34 s; set `DUR` and `data-duration` to the same number). Look at the PNGs: text and faces inside x 90-940, y 250-1470, no black band at the bottom (check the camera limits), fix every freezedetect hit.
 
+
+## Story film (9:16, 30-60 s, STORY.md)
+
+```sh
+cp templates/story.html index.html
+cp templates/story-v.js film.js            # edit SHOT_LIST; data-duration = the sum of the dur values
+node tools/layout-check.mjs .              # must print nothing
+node tools/story-audio.mjs .               # audio/mix.wav: city-pop pad + rain + one effect per cut/act cue (add --voice audio/voice.wav)
+# put the <audio ... src="audio/mix.wav"> line it prints inside #root in index.html
+bash tools/render.sh                       # layout check, render, vcheck: "every check passed"
+ffmpeg -i out.mp4 -vf fps=1,scale=180:320,tile=9x4 -frames:v 1 sheet.jpg
+```
+
