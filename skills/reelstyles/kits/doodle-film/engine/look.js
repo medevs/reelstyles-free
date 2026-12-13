@@ -31,7 +31,14 @@ function applyLook() {
   if (!LOOK) return; const G = gradeOf();
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = G.ma; ctx.fillStyle = G.mul; ctx.fillRect(0, 0, W, H);
-  ctx.globalAlpha = 1;
+  ctx.restore();
+  if (!LOOK.lit) lightPass();   // story shots (engine/story.js) light the SET before the cast is drawn, so figures stay solid
+}
+// the light itself: falloff away from the source, bloom, key light, beams. Screen-blended, so drawn OVER a figure it washes the
+// figure out (12-13 art director: Pip see-through at dusk, Nana a ghost by the lantern). engine/story.js calls it under the cast.
+function lightPass() {
+  if (!LOOK) return; const G = gradeOf();
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'multiply';
   const [lx, ly] = LOOK.light ? toScreen(LOOK.light[0], LOOK.light[1]) : [W * 0.75, H * 0.15], R = Math.hypot(W, H);
   const f = ctx.createRadialGradient(lx, ly, R * 0.12, lx, ly, R * 0.95);          // one light: the far side of the frame falls off
   f.addColorStop(0, 'rgba(255,255,255,0)'); f.addColorStop(1, G.shade);
@@ -65,6 +72,11 @@ function layer(f, fn) {
   ctx.translate(CAM[0], CAM[1]); ctx.scale(k, k); ctx.translate(-CAM[0], -CAM[1]);
   ctx.translate((CAM[0] - CAM0[0]) * (1 - f), (CAM[1] - CAM0[1]) * (1 - f));
   fn(); ctx.restore();
+  if (typeof FOCUS_PX !== 'undefined' && FOCUS_PX > 0.3 && f < 1) {   // rack focus (engine/story.js move 'focus'): blur what is drawn so far ONCE (a filter per mark hangs software Chrome)
+    const c = (layer.buf = layer.buf || document.createElement('canvas')); if (c.width !== W) { c.width = W; c.height = H; }
+    const g = c.getContext('2d'); g.clearRect(0, 0, W, H); g.drawImage(ctx.canvas, 0, 0);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = `blur(${(FOCUS_PX * (1.2 - f)).toFixed(1)}px)`; ctx.drawImage(c, 0, 0); ctx.restore();
+  }
 }
 
 // rim / glow behind the subject: the light wraps it. A soft thing on the set, never on the character itself.

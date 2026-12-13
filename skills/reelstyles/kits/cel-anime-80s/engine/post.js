@@ -3,7 +3,12 @@
 //  bloom (bright pass, two widths, warm halation), chroma bleed, scanlines, grille, vignette, faint noise,
 //  tracking-noise bursts, flash cuts, then subtitles on top of the grade.
 // =====================================================================
-let _b1, _b2, _ch, _noise, _scan, _vig;
+let _b1, _b2, _ch, _noise, _scan, _vig, _cb;
+// TAPE: how hard the videotape shows. The default is the 16:9 sample's; templates/story-v.js sets TAPE_STRONG so the grade reads on
+// a phone (owner art review 12-11: scanlines, chroma bleed and noise were too faint, the film read as a clean digital cartoon).
+//   scan: scanline darkness · noise: grain · bleed: R/B channel offset px · smear: low-res colour smear (chroma bleed) · head: head-switch band at the bottom · wob: line wobble px
+const TAPE = { scan: 0.2, noise: 0.045, bleed: 2.5, smear: 0, head: 0, wob: 0 };
+const TAPE_STRONG = { scan: 0.32, noise: 0.11, bleed: 5, smear: 0.42, head: 1, wob: 1.6 };
 function mk(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 function initPost() {
   if (_b1) return;
@@ -12,7 +17,8 @@ function initPost() {
   _noise = mk(256, 256); const nc = _noise.getContext('2d'), id = nc.createImageData(256, 256), r = RNG(5);
   for (let i = 0; i < id.data.length; i += 4) { const v = r() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
   nc.putImageData(id, 0, 0);
-  _scan = mk(4, 4); const sc = _scan.getContext('2d'); sc.fillStyle = 'rgba(0,0,0,0.20)'; sc.fillRect(0, 2, 4, 2);
+  _scan = mk(4, 4); const sc = _scan.getContext('2d'); sc.fillStyle = `rgba(0,0,0,${TAPE.scan})`; sc.fillRect(0, 2, 4, 2); sc.fillStyle = `rgba(255,255,255,${TAPE.scan * 0.15})`; sc.fillRect(0, 0, 4, 1);
+  _cb = mk(Math.round(W / 6), Math.round(H / 2));
   _vig = mk(W, H); const vc = _vig.getContext('2d'), g = vc.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 1.02);
   g.addColorStop(0, 'rgba(8,4,24,0)'); g.addColorStop(1, 'rgba(8,4,24,0.62)'); vc.fillStyle = g; vc.fillRect(0, 0, W, H);
 }
@@ -39,7 +45,13 @@ function POST(t) {
     x.globalCompositeOperation = 'multiply'; x.fillStyle = col; x.fillRect(0, 0, W, H);
     c.globalCompositeOperation = 'lighter'; c.drawImage(tmp, dx, hop);
   };
-  chan('#ff0000', 2.5 + gl * 12); chan('#00ff00', 0); chan('#0000ff', -2.5 - gl * 12);
+  chan('#ff0000', TAPE.bleed + gl * 12); chan('#00ff00', 0); chan('#0000ff', -TAPE.bleed - gl * 12);
+  c.globalCompositeOperation = 'source-over';
+  if (TAPE.smear) {   // chroma bleed: colour smeared sideways at a sixth of the width, laid back as colour only
+    const cb = _cb.getContext('2d'); cb.drawImage(_ch, 0, 0, _cb.width, _cb.height);
+    c.save(); c.globalCompositeOperation = 'color'; c.globalAlpha = TAPE.smear; c.imageSmoothingEnabled = true; c.drawImage(_cb, 4, 0, W, H); c.restore();
+  }
+  if (TAPE.wob) { for (let y = 0; y < H; y += 96) { const dx = Math.round(Math.sin(fr * 0.7 + y * 0.013) * TAPE.wob); if (dx) c.drawImage(c.canvas, 0, y, W, 96, dx, y, W, 96); } }
   c.globalCompositeOperation = 'source-over';
   if (gl) for (let i = 0; i < 7; i++) {   // tearing slices
     const y = Math.floor(rn() * H), h = 10 + Math.floor(rn() * 60), dx = Math.round((rn() - 0.5) * 220 * gl);
@@ -48,11 +60,16 @@ function POST(t) {
   }
   // 3. scanlines, noise, vignette
   c.fillStyle = c.createPattern(_scan, 'repeat'); c.fillRect(0, 0, W, H);
-  c.globalAlpha = 0.045 + gl * 0.12; c.globalCompositeOperation = 'overlay';
+  c.globalAlpha = TAPE.noise + gl * 0.12; c.globalCompositeOperation = 'overlay';
   c.drawImage(_noise, Math.floor(rn() * 256) - 256, Math.floor(rn() * 256) - 256, 1024, 1024); c.drawImage(_noise, 600 - Math.floor(rn() * 200), 300, 1024, 1024);
   c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.drawImage(_vig, 0, 0);
+  if (TAPE.head) {   // head-switching noise: a thin torn band at the very bottom, as on a replayed tape
+    const hy = H - 14 - Math.floor(rn() * 6); c.drawImage(c.canvas, 0, hy, W, H - hy, 18 + Math.floor(rn() * 14), hy, W, H - hy);
+    c.globalAlpha = 0.25; c.drawImage(_noise, Math.floor(rn() * 200), 0, 256, 8, 0, hy, W, H - hy); c.globalAlpha = 1;
+  }
   // 4. white flash cuts
   for (const [f0, fd] of FLASHES) if (t >= f0 && t < f0 + fd) { c.fillStyle = `rgba(255,248,235,${1 - (t - f0) / fd})`; c.fillRect(0, 0, W, H); }
+  if (typeof storyOverlay === 'function' && !(typeof END !== 'undefined' && END && t >= END.t0)) storyOverlay(t);   // engine/story.js: cut pops, time card, word subtitles
   // 5. subtitles: composited after the grade, one line at a time, always inside the frame
   for (const s of SUBS) if (t >= s.t0 && t < s.t1) {
     // vertical (engine/safe.js): the subtitle sits on a dark tape plate above the tracked hero's head in the label band

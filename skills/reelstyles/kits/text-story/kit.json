@@ -1,8 +1,8 @@
 {
   "id": "text-story",
   "name": "Chat text story",
-  "version": "1.1.0",
-  "description": "A story told through a chat: the phone stands lit in a real place (desk, kitchen, bedside; grade per mood, one key light, depth layers, dust, grain) while the conversation floats beside it in big readable bubbles; typing dots, spring-in messages, code-drawn photos and a full-frame twist card. A phone-ready 9:16 template puts the phone whole at 30-60% of the frame with the chat in 64 px bubbles above or below it, 72 px headline captions, five places (desk, bedside, kitchen, hall, sofa) and a new picture every 2 s.",
+  "version": "1.2.0",
+  "description": "A story told through a chat: the phone stands lit in a real place (desk, kitchen, bedside; grade per mood, one key light, depth layers, dust, grain) while the conversation floats beside it in big readable bubbles; typing dots, spring-in messages, code-drawn photos and a full-frame twist card. A phone-ready 9:16 template puts the phone whole at 30-60% of the frame with the chat in 64 px bubbles above or below it, 72 px headline captions, five places (desk, bedside, kitchen, hall, sofa) and a new picture every 2 s. STORY PACK (STORY.md): four acting avatar people (child, woman, man, elder: walk, run, sit, fall, point, wave, hug, phone, seven faces), seven places with parallax and a key light, the chat inside every shot (frosted glass chat slab, the lit phone in a blurred foreground, phone close-ups, lock-screen time jumps), camera sizes, moves and cuts as one-line shot fields, word-level subtitles, and a 36 s story demo (templates/story-v.js).",
   "family": "chat",
   "dim": "2d",
   "tier": "pro",
@@ -38,8 +38,8 @@
     },
     {
       "path": "LESSONS.md",
-      "bytes": 547,
-      "sha256": "919e9c1604197134d25c351456293e5bba2b256170e27f948fcf6988e497e5d5"
+      "bytes": 2479,
+      "sha256": "3773f3e55dae298082aea4357254725ebd34e4e80d7afa5a06f22ffb029318a4"
     },
     {
       "path": "LICENSES/ASSETS.md",
@@ -52,9 +52,19 @@
       "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
     },
     {
+      "path": "STORY.md",
+      "bytes": 9931,
+      "sha256": "e3ed0f2b12b245ed47a53581345f4d2e6101ed9da0815b6dde1b0c7af523e430"
+    },
+    {
       "path": "STYLE.md",
-      "bytes": 8399,
-      "sha256": "07241f732afb94f8cf985a6ede01c4d47ca46322fb13be4743770eabe9f278a4"
+      "bytes": 9054,
+      "sha256": "34d6dace7f4403ed545f1e79ada3934487dc8a4ac8cf76282014a9c5045fd40a"
+    },
+    {
+      "path": "characters/cast.js",
+      "bytes": 29976,
+      "sha256": "8d766aaea27e23c32bfa1122f1cd472861030d790ede97af5234c055ec6eccec"
     },
     {
       "path": "engine/chat.js",
@@ -73,8 +83,13 @@
     },
     {
       "path": "engine/safe.js",
-      "bytes": 13895,
-      "sha256": "03bc189d1f122ef321a86916723668bdaad2478c979aff1fa55d12dffa681717"
+      "bytes": 17193,
+      "sha256": "cd6aba7ce1a495ffed367dab9c52d60aac8db8098eb1744d65fcedaf24e50724"
+    },
+    {
+      "path": "engine/story.js",
+      "bytes": 31206,
+      "sha256": "6327d43362e94ead6c81e69058f00d842a291e43fc18dbcbc85e3d5bcd515467"
     },
     {
       "path": "fonts/Inter-500.woff2",
@@ -100,6 +115,11 @@
       "path": "fonts/fonts.css",
       "bytes": 496,
       "sha256": "db1df4aca9f2030d933b2ff4c4bcacd9fc422e064a1f86e4701390f22b90aa8a"
+    },
+    {
+      "path": "sets/places.js",
+      "bytes": 22817,
+      "sha256": "9ea36518f65217cc5a0d3b118e0ffd6b56aaa62869c89df64cc39672b3b0d7f4"
     },
     {
       "path": "sets/props.js",
@@ -130,6 +150,16 @@
       "path": "templates/sfx.mjs",
       "bytes": 1944,
       "sha256": "464bd2737c33570c43b386e03afd07b282fc798332d684d0e53c5d0c1ab00567"
+    },
+    {
+      "path": "templates/story-v.js",
+      "bytes": 10388,
+      "sha256": "23da72081cc83871f27ef550e5f6791222de9cc4cbd752dd4ccbd5c92775277b"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 1548,
+      "sha256": "7a6c4fd450554b204367843ad137247a66f6b02d5d4bececc6ef14d49d55a1d1"
     },
     {
       "path": "templates/vertical.html",

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>dark keynote film (vertical 9:16)</title>
-  <!-- templates/vertical.html: the 9:16 (1080x1920, 30 fps) page. Copy it to the kit root as index.html and templates/film-v.js as film.js.
-       data-duration on #dk-stage = DUR in film.js. The film scripts sit at the end of <body>, after the stage. -->
+  <title>dark keynote story film (vertical 9:16)</title>
+  <!-- templates/story.html: the 9:16 STORY page (STORY.md). Copy it to the kit root as index.html and templates/story-v.js as film.js.
+       data-duration on #dk-stage = the sum of the shot durations in film.js. -->
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="engine/dk.css">
   <link rel="stylesheet" href="engine/dk-v.css">
@@ -14,17 +14,20 @@
   <script>window.__timelines = window.__timelines || {};</script>
 </head>
 <body>
-  <!-- data-duration must equal DUR in film.js -->
-  <div id="dk-stage" class="dk-v" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
-    <!-- sound: add an <audio> clip here, see ../RENDER.md -->
+  <!-- data-duration must equal the film length (sum of the shot durs in film.js) -->
+  <div id="dk-stage" class="dk-v" data-composition-id="main" data-start="0" data-duration="35" data-width="1080" data-height="1920">
+    <!-- SOUND SLOTS (STORY.md "Sound"): paste the audio clip lines from STORY.md here: voice (audio/voice.wav, track 0), music (audio/music.mp3, track 1), effects (audio/sfx.wav, track 2), or one mixed audio/mix.wav -->
+    <audio id="mix" class="clip" data-start="0" data-duration="35" data-track-index="0" src="audio/mix.wav" data-volume="1"></audio>
   </div>
   <script src="engine/dk.js"></script>
-  <script src="engine/dk-v.js"></script>   <!-- 9:16 mode + the bridge to the guard (the runtime of a vertical film) -->
-  <script src="engine/safe.js"></script>   <!-- vertical layout guard: label band, end card timing, layout QA (tools/layout-check.mjs) -->
-  <script src="engine/look.js"></script>    <!-- grades, light + rim, 3 parallax layers, air, grain, camera moves -->
-  <script src="sets/props.js"></script>     <!-- generic set pieces -->
-  <script src="sets/places.js"></script>    <!-- scene recipes: PLACE.stage / room / hall -->
-  <script src="characters/cast.js"></script>
+  <script src="engine/dk-v.js"></script>      <!-- 9:16 mode + the bridge to the guard -->
+  <script src="engine/safe.js"></script>      <!-- vertical layout guard (tools/layout-check.mjs reads it) -->
+  <script src="engine/look.js"></script>      <!-- grades, light + rim, 3 parallax layers, air, grain -->
+  <script src="sets/props.js"></script>       <!-- set pieces -->
+  <script src="sets/places.js"></script>      <!-- places: stage room hall + home street park school house shop -->
+  <script src="characters/cast.js"></script>  <!-- the app hero -->
+  <script src="characters/people.js"></script><!-- the story cast: child, woman, man, elder -->
+  <script src="engine/story.js"></script>     <!-- shot list -> camera, cuts, subtitles -->
   <script src="film.js"></script>
 </body>
 </html>

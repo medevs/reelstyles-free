@@ -8,7 +8,8 @@
      DKL.aimY(feetY, s)                   camera centre y that puts the subject's feet at screen y 1560 (the default wide)
      DKL.move(kind, x, y, s)              camera array for a PICS entry: 'push' 'pull' 'pan' 'panL' 'crane' 'drift'
      DKL.rim(el, place, k)                after hero.draw(): rim + glow from the place's light on that element
-     DKL.show(place, ...sets)             show one place (all its layers) plus extra DKV sets */
+     DKL.show(place, ...sets)             show one place (all its layers, P.front too) plus extra DKV sets
+     DKL.frame(t, {..., par, blur})       story camera extras: par = parallax {far, near}, blur = far layer blur px (focus) */
 (function () {
   var DKL = (window.DKL = {});
   var GR = (DKL.GRADES = {
@@ -58,7 +59,7 @@
   DKL.show = function (P) {
     var extra = [].slice.call(arguments, 1);
     PL.forEach(function (q) { q.far.style.display = q.near.style.display = q === P ? 'block' : 'none'; });
-    DKV.show.apply(null, [P && P.mid].concat(extra));
+    DKV.show.apply(null, [P && P.mid, P && P.front].concat(extra));   // P.front: a layer in front of the cast (story sets)
   };
   function layer(el, p) {   // parallax: the layer moves p times the camera, zooms 1 + (s - 1) p
     var zp = 1 + (C.s - 1) * p, cx = 540 + (C.x - 540) * p, cy = 960 + (C.y - 960) * p;
@@ -67,7 +68,9 @@
   DKL.screen = function (x, y) { return [(x - C.x) * C.s + 540, (y - C.y) * C.s + 960]; };
   DKL.frame = function (t, o) {
     var c = o.cam; C = { x: c[0], y: c[1], s: c[2], rot: c[3] || 0 };
-    DKV.cam(C.x, C.y, C.s, C.rot); layer(far, PAR.far); layer(near, PAR.near);
+    var par = o.par || PAR;   // engine/story.js: a parallax truck widens it ({far: .3, near: 1.8})
+    DKV.cam(C.x, C.y, C.s, C.rot); layer(far, par.far); layer(near, par.near);
+    far.style.filter = o.blur ? 'blur(' + o.blur.toFixed(1) + 'px)' : 'none';   // focus: rack the far layer soft (engine/story.js)
     var g = typeof o.grade === 'string' ? GR[o.grade] : o.grade, rgb = hx(g.light).join(',');
     st.style.setProperty('--light-rgb', rgb); st.style.setProperty('--light', g.light);
     var P = o.place, L = P && P.light, ls = L ? DKL.screen(L.x, L.y) : [540, 500];

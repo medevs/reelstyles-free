@@ -1,95 +1,86 @@
-// film-v.js: the 9:16 demo Short (35 s, 1080x1920): "The tap" (actions speak louder than words), a chat told over four days.
-// Copy with templates/vertical.html as index.html + film.js. The engine does layout, motion, the set, the light and the card.
-// Phone-first layouts (engine/safe.js checks every frame): the phone is the hero, whole, 30-60% of the frame height.
-//   T  chat on top (y 270-970), the phone standing below it (bottom at y 1650)
-//   B  a 72 px headline caption in the band y 270-500, the phone under it, the chat below (y 1190-1750)
-//   N  close beat on the phone alone (<= 60% of the height), caption above; at most one or two per film
-// A new picture at least every 2 s: every shot changes place, layout, side or grade. 5 places: kitchen, sofa, desk, bedside, hall.
-const DUR = 35;
-// the phone stands at x = phoneX (world), its bottom at y 202; cam(...) puts its bottom at screen (sx, by) at zoom z
-const SLOT = { desk: -300, bedside: -150, kitchen: -300, hall: -260, sofa: -260 };
-const LAY = { T: { by: 1650, z: 1.32 }, B: { by: 1130, z: 1.3 }, N: { by: 1560, z: 2.3 } };
-const pc = (px, sx, by, z) => [px - (sx - 540) / z, 202 - (by - 960) / z, z];
-function shot(t0, t1, scene, L, sx, o = {}) {
-  const set = o.set || {}, px = (set.flip ? -1 : 1) * SLOT[scene], l = LAY[L], z = o.z || l.z, dz = o.dz ?? 0.07, dx = o.dx ?? 24;
-  return { t0, t1, scene, set, grade: o.grade || 'night', to: o.to, phoneX: px, float: L === 'T' ? 't' : L === 'B' ? 'b' : 'none',
-    cam: [[t0, pc(px, sx, l.by, z)], [t1, pc(px, sx + dx, l.by, z + dz)]], caption: o.cap ? { text: o.cap } : undefined };
-}
-// code-drawn story photos (local box 0,0,w,h; t = film time)
-const tap = (c, w, h, shine) => {
-  c.fillStyle = shine ? '#d8dee8' : '#8a929e'; c.fillRect(w * 0.18, h * 0.16, w * 0.12, h * 0.3); c.beginPath(); c.roundRect(w * 0.18, h * 0.16, w * 0.5, h * 0.1, h * 0.05); c.fill();
-  c.fillRect(w * 0.58, h * 0.16, w * 0.1, h * 0.2); c.fillStyle = shine ? '#f4f7ff' : '#b8bec8'; c.fillRect(w * 0.2, h * 0.18, w * 0.46, h * 0.025);
-};
-const PHOTOS = {
-  drip: (c, w, h, t) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#3a4a5a'); g.addColorStop(1, '#1c2430'); c.fillStyle = g; c.fillRect(-w, -h, w * 3, h * 3);
-    c.strokeStyle = 'rgba(255,255,255,0.08)'; c.lineWidth = 3; for (let x = 0; x < w; x += 60) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
-    c.fillStyle = '#c9d2dc'; c.beginPath(); c.ellipse(w * 0.5, h * 0.92, w * 0.42, h * 0.12, 0, 0, TAU); c.fill(); tap(c, w, h, false);
-    for (let i = 0; i < 3; i++) { const u = ((t * 1.3 + i / 3) % 1), y = h * 0.36 + u * h * 0.5; c.fillStyle = '#7fc8ff'; c.beginPath(); c.ellipse(w * 0.63, y, 9 + 4 * u, 14 + 6 * u, 0, 0, TAU); c.fill(); }
-    const r = (t * 1.3) % 1; c.strokeStyle = `rgba(127,200,255,${1 - r})`; c.lineWidth = 4; c.beginPath(); c.ellipse(w * 0.63, h * 0.88, 20 + r * 90, 6 + r * 22, 0, 0, TAU); c.stroke(); },
-  bucket: (c, w, h, t) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#2e3a4a'); g.addColorStop(1, '#141a24'); c.fillStyle = g; c.fillRect(-w, -h, w * 3, h * 3);
-    c.fillStyle = '#5a6678'; c.fillRect(0, h * 0.08, w, h * 0.06); tap(c, w, h * 0.6, false);
-    c.fillStyle = '#ff7a59'; c.beginPath(); c.moveTo(w * 0.36, h * 0.42); c.lineTo(w * 0.76, h * 0.42); c.lineTo(w * 0.7, h * 0.94); c.lineTo(w * 0.42, h * 0.94); c.closePath(); c.fill();
-    c.fillStyle = '#7fc8ff'; c.beginPath(); c.ellipse(w * 0.56, h * 0.43, w * 0.2, h * 0.04 + Math.sin(t * 6) * 3, 0, 0, TAU); c.fill();
-    c.fillStyle = 'rgba(127,200,255,0.55)'; c.beginPath(); c.ellipse(w * 0.56, h * 0.95, w * 0.44 + Math.sin(t * 2) * 8, h * 0.05, 0, 0, TAU); c.fill();
-    for (let i = 0; i < 4; i++) { const u = (t * 1.6 + i / 4) % 1; c.fillStyle = '#7fc8ff'; c.beginPath(); c.arc(w * (i % 2 ? 0.37 : 0.75) + (i % 2 ? -1 : 1) * u * 30, h * 0.44 + u * h * 0.48, 8, 0, TAU); c.fill(); } },
-  fixed: (c, w, h, t) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ffe0a8'); g.addColorStop(1, '#e8a86a'); c.fillStyle = g; c.fillRect(-w, -h, w * 3, h * 3);
-    c.fillStyle = '#eef2f6'; c.beginPath(); c.ellipse(w * 0.5, h * 0.92, w * 0.42, h * 0.12, 0, 0, TAU); c.fill(); tap(c, w, h, true);
-    c.save(); c.translate(w * 0.3, h * 0.66); c.rotate(-0.5 + Math.sin(t * 2) * 0.05); c.fillStyle = '#3a4a6a'; c.beginPath(); c.roundRect(-14, 0, 28, h * 0.26, 10); c.fill();
-    c.beginPath(); c.arc(0, 0, 34, 0, TAU); c.fill(); c.fillStyle = '#ffe0a8'; c.fillRect(-12, -40, 24, 36); c.restore();
-    for (let i = 0; i < 3; i++) { const p = 0.5 + 0.5 * Math.sin(t * 4 + i * 2), x = w * (0.5 + 0.14 * i), y = h * (0.12 + 0.06 * i), s = 10 + 16 * p; c.fillStyle = '#ffffff';
-      c.beginPath(); c.moveTo(x, y - s); c.lineTo(x + s * 0.3, y); c.lineTo(x, y + s); c.lineTo(x - s * 0.3, y); c.closePath(); c.fill(); c.beginPath(); c.moveTo(x - s, y); c.lineTo(x, y + s * 0.3); c.lineTo(x + s, y); c.lineTo(x, y - s * 0.3); c.closePath(); c.fill(); } },
-};
+// story-v.js: the STORY PACK demo (36 s, 1080x1920): "Ben's first text". Copy with templates/story.html as index.html + film.js.
+// The whole film is the SHOT LIST below: one line of intent per shot, the engine (engine/story.js) does camera, cuts,
+// light, acting (characters/cast.js), places (sets/places.js) and word-level subtitles. STORY.md explains every field.
+//
+// Shot fields: d (seconds) · set (living street park school porch bus kitchen) · opts (flip, night, open, view, board)
+//   · grade (night dread dawn day warm neon; to = turn into it) · cast [{ who, x, dir, do, face, talk, seat, phone }]
+//   · hero (who the camera frames) · size (wide full medium close ecu ots) · frame (l c r) · move (push pull pan tilt truck
+//   follow shake focus, joined with +) · cut (hard match whip smash flash dip; card shots are time jumps) · sub (the spoken line)
+//   · chat { name, initial, color, typing, msgs: [{ text, from, at, read }] } (the frosted glass chat slab) · fg (false = no lit phone
+//   in the foreground; fgSide 1|-1) · insert { msgs, typing } (the phone close-up) · card { lines, time, note } (lock-screen time jump)
+// Acting times inside a shot are seconds from the shot start: do: [[0, 'walk', { to: 300 }], [1.2, 'idle']].
+// Story beats: hook (0-2 s: Ben already fighting the phone) · build (he fails, Lia waits) · turn (one more try, sent)
+// · payoff (he comes in person, the hug) · ending beat (next day, his first real text).
+const LIA = { name: 'Lia', initial: 'L', color: '#7BE0C3' }, OPA = { name: 'Opa Ben', initial: 'B', color: '#FFC857' };
 const STORY = {
-  dur: DUR,
-  day: 'Sunday',
-  contact: { name: 'Mia', initial: 'M', color: '#7BE0C3' },
-  history: [
-    { from: 'them', text: 'the kitchen tap is dripping', time: 'Sun 18:40' },
-    { from: 'me', text: 'on it. tomorrow', time: 'Sun 18:41' },
-  ],
-  events: [
-    { at: 0.5, from: 'them', text: "it's dripping again", typing: 0.9, time: 'Mon 19:02' },
-    { at: 1.9, from: 'them', photo: PHOTOS.drip, typing: 0, time: 'Mon 19:02' },
-    { at: 3.6, from: 'me', text: 'fixing it tonight. promise', typed: true, typing: 1.1, time: 'Mon 19:05' },
-    { at: 5.2, from: 'them', text: 'tonight tonight?', typing: 0.8, time: 'Mon 19:05' },
-    { at: 6.7, from: 'me', text: '100%. tools are out', typed: true, typing: 1.0, time: 'Mon 19:06', read: 0.6 },
-    { at: 8.4, from: 'them', text: "it's Tuesday.", typing: 0.9, time: 'Tue 22:31' },
-    { at: 10.0, from: 'me', text: 'work ran late. tomorrow, swear', typed: true, typing: 1.1, time: 'Tue 22:33', react: { at: 11.2, glyph: 'eyes' } },
-    { at: 12.4, from: 'them', text: 'the bucket is full', typing: 0.8, time: 'Wed 07:10' },
-    { at: 13.8, from: 'them', photo: PHOTOS.bucket, typing: 0, time: 'Wed 07:10' },
-    { at: 15.5, from: 'me', text: 'watched a video. easy fix', typed: true, typing: 1.0, time: 'Wed 07:16' },
-    { at: 17.0, from: 'them', text: 'great.', typing: 0.6, time: 'Wed 07:16' },
-    { at: 20.6, from: 'them', text: 'never mind', typing: 2.4, time: 'Thu 18:20' },
-    { at: 22.0, from: 'them', photo: PHOTOS.fixed, typing: 0, time: 'Thu 18:20' },
-    { at: 23.5, from: 'them', text: 'did it myself. 4 minutes', typing: 0.9, time: 'Thu 18:21', react: { at: 24.8, glyph: 'bang' } },
-    { at: 26.0, from: 'me', text: 'i was about to start', typed: true, typing: 1.2, time: 'Thu 18:24' },
-    { at: 27.6, from: 'them', text: 'sure you were', typing: 0.7, time: 'Thu 18:24' },
-    { at: 36.0, from: 'me', text: 'dinner is on me', typed: true, typing: 3.0 },
-  ],
+  dur: 36,
+  // words: [{ word, start, end }, ...]   paste Whisper / ElevenLabs word timings here when you have a voice track (STORY.md step 6)
   shots: [
-    shot(0.0, 2.0, 'kitchen', 'B', 560, { grade: 'night', cap: 'DAY 1: "TOMORROW"' }),
-    shot(2.0, 3.9, 'sofa', 'T', 620, { grade: 'warm' }),
-    shot(3.9, 5.6, 'desk', 'B', 440, { grade: 'night', dx: -24 }),
-    shot(5.6, 7.4, 'sofa', 'T', 420, { grade: 'warm', set: { flip: true } }),
-    shot(7.4, 9.2, 'bedside', 'B', 560, { grade: 'night', cap: 'DAY 2' }),
-    shot(9.2, 11.0, 'desk', 'T', 640, { grade: 'night', set: { flip: true }, dx: -24 }),
-    shot(11.0, 12.6, 'hall', 'B', 520, { grade: 'dawn', cap: 'DAY 3' }),
-    shot(12.6, 14.4, 'kitchen', 'T', 420, { grade: 'dawn' }),
-    shot(14.4, 16.2, 'hall', 'T', 640, { grade: 'dawn', set: { flip: true }, dx: -24 }),
-    shot(16.2, 18.0, 'desk', 'B', 540, { grade: 'day' }),
-    shot(18.0, 19.4, 'sofa', 'N', 540, { grade: 'dread', cap: 'Mia is typing…', dz: 0.12 }),
-    shot(19.4, 21.2, 'hall', 'B', 600, { grade: 'warm', set: { open: 0.35 }, cap: 'DAY 4' }),
-    shot(21.2, 23.0, 'kitchen', 'T', 600, { grade: 'warm', set: { flip: true } }),
-    shot(23.0, 24.8, 'bedside', 'T', 460, { grade: 'night', to: 'dread', set: { flip: true } }),
-    shot(24.8, 26.6, 'desk', 'B', 520, { grade: 'dread', cap: '4 MINUTES.' }),
-    shot(26.6, 27.8, 'sofa', 'T', 640, { grade: 'dread', dx: -24 }),
-    shot(27.8, 29.0, 'bedside', 'B', 540, { grade: 'dread' }),
-    shot(33.0, 35.0, 'kitchen', 'B', 540, { grade: 'warm', set: { flip: true }, cap: 'Fixed in 4 minutes' }),
-  ],
-  cards: [
-    { at: 29.0, dur: 2.0, lines: ['ACTIONS', 'SPEAK', 'LOUDER'], sub: 'than "tomorrow, promise"' },
-    { at: 31.0, dur: 2.0, lines: ['THAN', 'WORDS.'], sub: 'Mia fixed it herself', bg: '#7BE0C3', hi: '#FF7A59', grade: 'dawn' },
+    // HOOK: frame 0 mid-action (Ben stabbing at the phone, Lia's texts already on the glass), the premise in the band
+    { d: 1.5, set: 'school', grade: 'day', hero: 'ben', size: 'wide', frame: 'r', move: 'push+shake', cut: 'hard', sub: 'Ben is 81. Texting beats him.',
+      chat: { ...LIA, msgs: [{ from: 'them', text: 'Opa, text me back!' }, { from: 'me', text: 'hrllo lai', at: 0.7 }] },
+      cast: [{ who: 'sam', x: -330, dir: 1, do: 'point', face: 'happy', talk: true }, { who: 'ben', x: 60, dir: -1, do: 'type', face: [[0, 'angry']] }] },
+    { d: 1.4, set: 'school', opts: { board: ' ', board2: ' ' }, grade: 'day', hero: 'ben', size: 'ecu', cut: 'smash', move: 'push', sub: 'Every try goes wrong.',
+      insert: { name: 'Lia', initial: 'L', history: [{ from: 'them', text: 'Opa, text me back!' }, { from: 'me', text: 'hrllo lai' }], msgs: [{ from: 'me', text: 'jjjk??', at: 0.15 }, { from: 'me', text: 'kkk', at: 0.8 }] },
+      cast: [{ who: 'ben', x: -160, dir: 1, do: 'type', face: 'angry' }] },
+    { d: 1.4, set: 'school', grade: 'day', hero: 'ben', size: 'full', frame: 'l', move: 'pull', cut: 'hard', sub: 'He gives up',
+      cast: [{ who: 'ben', x: -300, dir: 1, do: [[0, 'phone'], [0.45, 'slump']], face: [[0, 'angry'], [0.45, 'sad']] }, { who: 'sam', x: -60, dir: -1, do: [[0, 'idle'], [0.6, 'wave']], face: 'surprised' }] },
+    { d: 1.5, set: 'street', grade: 'dawn', hero: 'ben', size: 'wide', move: 'follow', cut: 'whip', sub: 'and walks home alone.',
+      cast: [{ who: 'ben', x: -420, dir: 1, do: [[0, 'walk', { to: 60 }]], face: 'sad' }] },
+    { d: 1.5, set: 'street', opts: { flip: true }, grade: 'dawn', hero: 'sam', size: 'wide', frame: 'r', move: 'tilt', amt2: 160, cut: 'hard', sub: 'He trips on the kerb.',
+      cast: [{ who: 'sam', x: 260, dir: -1, do: [[0, 'idle'], [0.5, 'point']], face: [[0, 'neutral'], [0.4, 'surprised']] }, { who: 'ben', x: -40, dir: -1, do: [[0, 'walk', { to: -100 }], [0.25, 'fall'], [0.95, 'getup']], face: [[0, 'sad'], [0.25, 'scared']] }] },
+    // BUILD: the other side of the chat
+    { d: 1.3, card: { lines: ['THAT NIGHT'], time: '21:47', note: 'Lia: are you there?' }, cut: 'card' },
+    { d: 1.6, set: 'living', grade: 'night', hero: 'lia', size: 'wide', frame: 'l', move: 'truck', amt2: 90, cut: 'hard', sub: 'Lia waits for Opa.',
+      chat: { ...OPA, w: 540, dx: -180, msgs: [{ from: 'me', text: 'are you there?' }, { from: 'me', text: 'Opa??', at: 0.6 }] },
+      cast: [{ who: 'lia', x: 40, dir: 1, seat: -200, do: [[0, 'sit'], [0.1, 'phone']], face: 'sad' }, { who: 'ana', x: 400, dir: -1, do: 'idle', face: 'sad' }] },
+    { d: 1.5, set: 'living', opts: { flip: true }, grade: 'night', to: 'dread', hero: 'lia', size: 'medium', frame: 'r', move: 'push+focus', cut: 'hard', sub: 'No text. Again.',
+      cast: [{ who: 'lia', x: -160, dir: -1, seat: -200, do: [[0, 'sit'], [0.1, 'slump']], face: 'sad' }] },
+    // TURN: one more try
+    { d: 1.6, set: 'kitchen', grade: 'night', hero: 'ben', size: 'wide', frame: 'l', move: 'pull', cut: 'dip', dip: '#323C66', sub: 'Ben tries once more.',
+      chat: { ...LIA, typing: [0, 1.6], msgs: [{ from: 'them', text: 'night Opa' }] },
+      cast: [{ who: 'ben', x: -260, dir: 1, seat: -190, do: [[0, 'sit'], [0.1, 'type']], face: [[0, 'scared'], [1.0, 'surprised']] }] },
+    { d: 1.4, set: 'kitchen', grade: 'warm', hero: 'ben', size: 'ecu', move: 'push', cut: 'smash', sub: 'Sent!',
+      insert: { name: 'Lia', initial: 'L', history: [{ from: 'them', text: 'Opa, text me back!' }, { from: 'me', text: 'jjjk??' }, { from: 'them', text: 'night Opa' }], msgs: [{ from: 'me', text: 'I AM COMING', at: 0.25 }], typing: [0, 0.25] },
+      cast: [{ who: 'ben', x: -260, dir: 1, do: 'type', face: 'happy' }] },
+    { d: 1.5, set: 'living', grade: 'night', to: 'warm', hero: 'lia', size: 'full', frame: 'l', move: 'push', cut: 'hard', sub: 'Lia reads it.',
+      chat: { ...OPA, msgs: [{ from: 'them', text: 'I AM COMING', at: 0.1 }] },
+      cast: [{ who: 'lia', x: 90, dir: 1, seat: -200, do: [[0, 'phone'], [0.6, 'stand'], [1.0, 'cheer']], face: [[0, 'surprised'], [0.7, 'laughing']] }] },
+    // PAYOFF: he comes in person
+    { d: 1.4, set: 'kitchen', opts: { flip: true }, grade: 'warm', hero: 'ben', size: 'wide', frame: 'r', move: 'truck', way: -1, cut: 'whip', sub: 'He grabs his cap',
+      cast: [{ who: 'ben', x: 260, dir: -1, do: [[0, 'run', { to: -40 }]], face: 'laughing' }] },
+    { d: 1.5, set: 'street', opts: { night: true }, grade: 'night', hero: 'ben', size: 'wide', move: 'follow', cut: 'hard', sub: 'and runs for the bus.',
+      cast: [{ who: 'ben', x: -380, dir: 1, do: [[0, 'run', { to: 160 }]], face: 'happy' }] },
+    { d: 1.5, set: 'bus', grade: 'night', hero: 'ben', size: 'wide', frame: 'l', move: 'pan', cut: 'hard', sub: 'Bus 12.',
+      chat: { ...LIA, msgs: [{ from: 'me', text: 'bus 12 !!', at: 0.3 }] },
+      cast: [{ who: 'ben', x: -200, dir: 1, seat: -190, do: [[0, 'sit'], [0.1, 'type']], face: [[0, 'happy'], [0.9, 'laughing']] }] },
+    { d: 1.4, set: 'bus', opts: { flip: true }, grade: 'night', hero: 'ben', size: 'medium', frame: 'r', move: 'push+shake', cut: 'hard', sub: 'Nine long stops.',
+      cast: [{ who: 'ben', x: 200, dir: -1, seat: -190, do: [[0, 'sit'], [0.1, 'phone']], face: [[0, 'scared'], [0.8, 'surprised']] }] },
+    { d: 1.6, set: 'porch', grade: 'night', hero: 'lia', size: 'wide', frame: 360, move: 'truck', amt2: 80, cut: 'hard', opts: { open: 1 }, sub: 'Lia runs out.',
+      cast: [{ who: 'lia', x: -260, dir: 1, do: [[0, 'run', { to: -60 }], [0.8, 'idle']], face: 'laughing' }, { who: 'ben', x: 110, dir: -1, do: [[0, 'walk', { to: 60 }], [0.8, 'wave']], face: 'happy' }] },
+    { d: 1.6, set: 'porch', grade: 'warm', hero: 'lia', size: 'full', frame: 'c', move: 'push', cut: 'match', opts: { open: 1 }, sub: 'Opa!', fgSide: -1,
+      cast: [{ who: 'lia', x: 40, dir: 1, do: 'hug', face: 'laughing' }, { who: 'ben', x: 200, dir: -1, do: 'hug', face: 'sad' }] },
+    { d: 1.4, set: 'porch', opts: { open: 1, flip: true }, grade: 'warm', hero: 'ana', size: 'wide', frame: 'r', move: 'pull', cut: 'flash', sub: 'Happy tears.',
+      cast: [{ who: 'ana', x: 260, dir: -1, do: [[0, 'idle'], [0.3, 'wave']], face: 'sad' }, { who: 'lia', x: -170, dir: 1, do: 'hold', face: 'laughing' }, { who: 'ben', x: -30, dir: -1, do: 'hold', face: 'laughing' }] },
+    // ENDING BEAT: next day, the lesson goes the other way
+    { d: 1.3, card: { lines: ['NEXT DAY'], time: '10:05', note: 'Lia: lesson 2 :)', hi: '#7BE0C3' }, cut: 'card' },
+    { d: 1.6, set: 'park', grade: 'day', hero: 'ben', size: 'wide', move: 'tilt', cut: 'hard', sub: 'Now Lia teaches him.',
+      cast: [{ who: 'ben', x: 40, dir: 1, seat: -160, do: [[0, 'sit'], [0.1, 'phone']], face: [[0, 'surprised'], [1.0, 'laughing']] },
+             { who: 'lia', x: 330, dir: -1, seat: -160, do: [[0, 'sit'], [0.3, 'point']], face: 'happy', talk: [[0.2, 1.4]] }] },
+    { d: 1.5, set: 'park', opts: { flip: true }, grade: 'day', hero: 'ben', size: 'full', frame: 'l', move: 'push', cut: 'hard', sub: 'Lesson two: emojis.',
+      chat: { ...LIA, msgs: [{ from: 'them', text: 'try a heart <3' }] },
+      cast: [{ who: 'ben', x: -60, dir: 1, do: [[0, 'type']], face: [[0, 'scared'], [0.8, 'laughing']] }, { who: 'lia', x: 230, dir: -1, do: 'point', face: 'laughing', talk: true }] },
+    { d: 1.6, set: 'park', grade: 'dawn', to: 'warm', hero: 'ben', size: 'wide', frame: 'l', move: 'truck', cut: 'dip', dip: '#FFC857', sub: 'His first text:',
+      chat: { ...LIA, msgs: [{ from: 'me', text: 'love you Lia <3', at: 0.3, read: true }] },
+      cast: [{ who: 'ben', x: -150, dir: 1, do: [[0, 'phone']], face: 'happy' }, { who: 'lia', x: 120, dir: -1, do: [[0, 'idle']], face: [[0, 'surprised'], [0.8, 'laughing']] }] },
+    { d: 1.4, set: 'park', opts: { flip: true }, grade: 'warm', hero: 'ben', size: 'full', frame: 'c', move: 'push', cut: 'hard', sub: 'love you, Lia.',
+      cast: [{ who: 'lia', x: -60, dir: 1, do: [[0, 'cheer']], face: 'laughing' }, { who: 'ben', x: 150, dir: -1, do: 'wave', face: 'laughing' }] },
+    // the last 2 s carry the end card: no subtitle, no chat, a bright place, the pair still acting
+    { d: 2.0, set: 'park', grade: 'day', hero: 'ben', size: 'wide', move: 'pull+truck', amt: 0.2, cut: 'hard', fg: false,
+      cast: [{ who: 'ben', x: -130, dir: 1, do: [[0, 'walk', { to: -40 }], [0.6, 'hold']], face: 'happy' }, { who: 'lia', x: 160, dir: -1, do: [[0, 'cheer']], face: 'laughing' }] },
   ],
 };
+STORY.dur = STORY.shots.reduce((a, s) => a + s.d, 0);
+const DUR = Math.round(STORY.dur * 100) / 100;
 endCard(DUR - 2, DUR, ['Made by Claude Code', 'No video model']);
-CHAT.mount(STORY);
+STORYE.mount(STORY);

@@ -26,7 +26,7 @@
 //                                 The kit label helpers use it when you give no y.
 //    keys(t0, dt, list)           list[i] for TT in [t0 + i*dt, ...): one shot per <= 2 s (dt 2.0), so no picture sits on 3 neighbouring 1-s stills.
 //    endCard(t0, t1, [l1, l2])    last 2 s: the shot under it keeps playing (extend your payoff shot to DUR: the result stays
-//                                 behind and keeps moving), dimmed, two lines centred (default "Made with" / "ReelStyles"),
+//                                 behind and keeps moving), two lines on a soft plate placed clear of face/hero/extra (endSpot) (default "Made with" / "ReelStyles"),
 //                                 complete from its first frame, breathing. Layout checks skip it.
 //  QA: every frame the runtime calls qaFrame(); tools/layout-check.mjs reads window.__qa and fails the film on any rule above.
 // =====================================================================
@@ -78,19 +78,56 @@ function labelY(h) {
 function keys(t0, dt, list) { return list[clamp(Math.floor((TT - t0) / dt), 0, list.length - 1)]; }
 
 function endCard(t0, t1, lines = ['Made with', 'ReelStyles']) { END = { t0, t1, lines }; }
-function drawEnd() {
-  if (!END || TT < END.t0 || TT > END.t1 + 0.1) return;
-  const font = typeof HAND !== 'undefined' ? HAND : SERIF, k = 1 + 0.015 * Math.sin((TT - END.t0) * 3);
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-  ctx.fillStyle = 'rgba(8,6,5,0.5)'; ctx.fillRect(0, 0, W, H);
-  ctx.translate(W / 2 - (vertical() ? 40 : 0), H * (vertical() ? 0.45 : 0.5)); ctx.scale(k, k);
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#f7f1e3'; ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 18;
-  const s = vertical() ? 128 : 110;
-  const fit = (t, px) => { ctx.font = `700 ${px}px ${font}`; const w = ctx.measureText(t).width, mx = vertical() ? 800 : 1500; if (w > mx) ctx.font = `700 ${Math.floor(px * mx / w)}px ${font}`; };   // 10-25: wide fonts ran off the frame
-  fit(END.lines[0], s); ctx.fillText(END.lines[0], 0, -s * 0.62);
-  fit(END.lines[1] || '', s * 1.12); ctx.fillText(END.lines[1] || '', 0, s * 0.62);
+// End card: a soft plate behind the two lines only (no full-frame dim), put where it covers no face/hero/extra of THIS frame.
+// Stateless on purpose: the renderer may draw frames out of order or in separate pages, so the spot is a pure function of the
+// frame's boxes. 9:16: the label band (above heads, by the framing rule) comes first; 16:9: top band, then bottom.
+function endSpot(w, h) {
+  const v = vertical(), pr = v ? [375, 1360, 1180] : [h / 2 + 24, H - h / 2 - 40];
+  const cx = v ? (VSAFE.lx0 + VSAFE.lx1) / 2 : W / 2, wt = { face: 20, hero: 8, extra: 8, key: v ? 6 : 0 }   // 16:9: key objects fill the frame, weighing them made the spot jump between top and bottom;
+  const cost = (y) => { const r = { x0: cx - w / 2 * 1.03, x1: cx + w / 2 * 1.03, y0: y - h / 2 * 1.03, y1: y + h / 2 * 1.03 }; let c = 0; for (const b of LAYOUT) if (wt[b.kind]) c += wt[b.kind] * ov(r, b); return c < 0.01 * w * h ? 0 : c; };   // a sliver of overlap is clear (no flicker between spots)
+  const cand = [...pr];
+  if (v) for (let y = h / 2 + VSAFE.fy0 + 10; y <= H - h / 2 - 450; y += 40) cand.push(y);   // 9:16 may scan on; 16:9 picks between top and bottom only (a scan made the spot jump)
+  let best = cand[0], bc = 1e18;
+  for (const y of cand) { const c = cost(y); if (c < bc - 1) { bc = c; best = y; } if (bc === 0) break; }   // first clear spot in the preference order wins
+  return { cx, cy: best };
+}
+// endBox(): the plate box of THIS frame ({x0,y0,x1,y1,cx,cy,w,h}, screen px; null outside the end window). A pure function of END, the
+// text and the frame's LAYOUT boxes (no state between frames). A kit that draws its own plate or dim for the end card calls it
+// AFTER its characters are tracked and follows the box (or drops its plate: the shared one already holds the text).
+function endMetrics() {
+  const font = typeof HAND !== 'undefined' ? HAND : SERIF, v = vertical(), mx = v ? 730 : 1400, sz = [v ? 88 : 96, v ? 96 : 108], txt = [END.lines[0], END.lines[1] || ''], px = [];
+  ctx.save();
+  for (let i = 0; i < 2; i++) { ctx.font = `700 ${sz[i]}px ${font}`; const w = ctx.measureText(txt[i]).width; px[i] = w > mx ? Math.floor(sz[i] * mx / w) : sz[i]; }   // 10-25: wide fonts ran off the frame
+  const two = !!txt[1], lh = [px[0] * 1.08, two ? px[1] * 1.08 : 0], pad = v ? 24 : 36;
+  ctx.font = `700 ${px[0]}px ${font}`; let tw = ctx.measureText(txt[0]).width;
+  if (two) { ctx.font = `700 ${px[1]}px ${font}`; tw = Math.max(tw, ctx.measureText(txt[1]).width); }
   ctx.restore();
-  LAYOUT.push({ kind: 'end', x0: W / 2 - 400, y0: H * 0.45 - 160, x1: W / 2 + 320, y1: H * 0.45 + 160 });
+  return { font, txt, px, two, lh, pad, pw: tw + 2 * pad + 28, ph: lh[0] + lh[1] + 2 * pad };
+}
+function endBox(pad = 0, minW = 0, minH = 0, own = false) {   // a kit with its own plate asks for the plate box: pad px around the text, at least minW x minH; own = the kit draws the text too (the shared card then draws nothing)
+  if (!END || TT < END.t0 || TT > END.t1 + 0.1) return null;
+  if (pad || minW || minH || own) END.req = { pad, minW, minH, own };   // set and consumed inside one frame (drawEnd clears it), never carried to the next
+  const q = END.req || { pad: 0, minW: 0, minH: 0, own: false }, m = endMetrics(), w = Math.max(m.pw + 2 * q.pad, q.minW), h = Math.max(m.ph + 2 * q.pad, q.minH), { cx, cy } = endSpot(w, h);
+  return { x0: cx - w / 2, y0: cy - h / 2, x1: cx + w / 2, y1: cy + h / 2, cx, cy, w, h, kit: !!(q.pad || q.minW || q.minH || q.own), own: q.own, m };
+}
+function drawEnd() {
+  const eb = endBox();
+  if (!eb) return;
+  if (!eb.own) {
+    const { font, txt, px, two, lh, pad } = eb.m, k = 1 + 0.015 * Math.sin((TT - END.t0) * 3), { cx, cy } = eb, pw = eb.m.pw, ph = eb.m.ph;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+    ctx.translate(cx, cy); ctx.scale(k, k);
+    if (!eb.kit) {
+      ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 36; ctx.fillStyle = 'rgba(12,9,7,0.7)';
+      ctx.beginPath(); ctx.roundRect(-pw / 2, -ph / 2, pw, ph, 38); ctx.fill();
+    }
+    ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 10; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#f7f1e3';
+    let y = -ph / 2 + pad;
+    for (let i = 0; i < (two ? 2 : 1); i++) { ctx.font = `700 ${px[i]}px ${font}`; ctx.fillText(txt[i], 0, y + lh[i] / 2); y += lh[i]; }
+    ctx.restore();
+  }
+  LAYOUT.push({ kind: 'end', x0: eb.x0, y0: eb.y0, x1: eb.x1, y1: eb.y1 });
+  END.req = null;
 }
 
 const ov = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));

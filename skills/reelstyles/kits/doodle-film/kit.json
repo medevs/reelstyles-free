@@ -1,8 +1,8 @@
 {
   "id": "doodle-film",
   "name": "Doodle film",
-  "version": "1.1.0",
-  "description": "A scored mini story drawn in one pen and a pack of markers: wobbly line-boil strokes, loose marker fills that miss the outline, cream paper grain, a round-headed kid, a cat and a falling spark.",
+  "version": "1.2.1",
+  "description": "A scored mini story drawn in one pen and a pack of markers: wobbly line-boil strokes, loose marker fills that miss the outline, cream paper grain, a round-headed kid, a cat and a falling spark. Story pack: 5 acting characters (child, woman, man, elder, cat), 7 places, camera sizes, moves and cuts from one shot list, word subtitles and a score with effects.",
   "family": "hand-drawn",
   "dim": "2d",
   "tier": "pro",
@@ -28,18 +28,19 @@
   "licence": "LICENSES/",
   "example_video": "samples/doodle-film-example.mp4",
   "read_first": [
-    "STYLE.md"
+    "STYLE.md",
+    "STORY.md"
   ],
   "files": [
     {
       "path": "EXAMPLES.md",
-      "bytes": 1072,
-      "sha256": "82375028658f2e47863dcc2e0ea315eaedc2eb531ed83ef1fc8c7c5db72ba7f2"
+      "bytes": 1435,
+      "sha256": "548e0ca60465940b4c47b85e7d6266416e2523a81234682b8447ec9322c69d63"
     },
     {
       "path": "LESSONS.md",
-      "bytes": 5798,
-      "sha256": "f3c0a7d83321143a7814f10c9c4eabb8182bcbddc749f72f9a32dadb44f21020"
+      "bytes": 8771,
+      "sha256": "9c03ba9e70eaf58db4e49dd83e377b5edd4c25bc50da60ff0613b70b713e8455"
     },
     {
       "path": "LICENSES/ASSETS.md",
@@ -62,14 +63,29 @@
       "sha256": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b"
     },
     {
+      "path": "STORY.md",
+      "bytes": 12093,
+      "sha256": "99f0dbdb7ae1050a294dd4b0918d8775b9aeee4b00235a83af8c37a5f5055bb3"
+    },
+    {
       "path": "STYLE.md",
-      "bytes": 6841,
-      "sha256": "69e86f1c331b7c9a971787f9a66cebfd9f5b578e95befb77bd4e8704c13781a6"
+      "bytes": 7992,
+      "sha256": "0fc676932272ac0019e91289030b23b07c0c3ffd47e4dd7a774446700bccfd25"
     },
     {
       "path": "audio/score.wav",
       "bytes": 441078,
       "sha256": "d714d28805f415a77725e6f297b3f35136ad371430382e0d1c8a06c01449f088"
+    },
+    {
+      "path": "audio/story.wav",
+      "bytes": 1543578,
+      "sha256": "a0674ff11979946a2d22256950f8d1e3fddd4e5de81438d53d16fec415dc37ee"
+    },
+    {
+      "path": "characters/actors.js",
+      "bytes": 34513,
+      "sha256": "f4ae23f9dc67bd6b1d3800cf16502187a146aada794451f43b4e4cb9cd38289e"
     },
     {
       "path": "characters/pip.js",
@@ -83,8 +99,8 @@
     },
     {
       "path": "engine/look.js",
-      "bytes": 8857,
-      "sha256": "d01be41a7bfdc4c103fb8c7037b68858a59b1353b93edb1d956abbf2c377f79c"
+      "bytes": 9979,
+      "sha256": "cc1d1fb3f3ce3024159c869215b95a3f4fd1e5120ea4335d30e09073bc61fbb8"
     },
     {
       "path": "engine/runtime.js",
@@ -93,8 +109,13 @@
     },
     {
       "path": "engine/safe.js",
-      "bytes": 13895,
-      "sha256": "03bc189d1f122ef321a86916723668bdaad2478c979aff1fa55d12dffa681717"
+      "bytes": 17193,
+      "sha256": "cd6aba7ce1a495ffed367dab9c52d60aac8db8098eb1744d65fcedaf24e50724"
+    },
+    {
+      "path": "engine/story.js",
+      "bytes": 18731,
+      "sha256": "4bbea1b273e5954c161ad11f331e32edf353554a354d1707260ef6b6c0ed1dc6"
     },
     {
       "path": "fonts/Caveat.ttf",
@@ -102,9 +123,14 @@
       "sha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988"
     },
     {
+      "path": "sets/places.js",
+      "bytes": 20973,
+      "sha256": "58c49a3189059f8b100db73de0eafa396938fe772eb4154782371fe2c93d92aa"
+    },
+    {
       "path": "sets/scenes.js",
-      "bytes": 16124,
-      "sha256": "ade309885b9f20f829e7d475b643fb258ec27f8e3606c21b4914d2279abb3d22"
+      "bytes": 16324,
+      "sha256": "155b4418cbf46802c4101f5c18c7172f750b597b8b1ea9afa12e7f8f782fc501"
     },
     {
       "path": "sets/sets.js",
@@ -113,8 +139,8 @@
     },
     {
       "path": "templates/film-v.js",
-      "bytes": 9186,
-      "sha256": "ac0b767b22ffcf62a907bc4546171ae06c492286bb0a0b102b002ccacd68d564"
+      "bytes": 9317,
+      "sha256": "616e2e09af87bd35395e330d068bdbcdcbeec6e4e5de85277d6a829cbd421721"
     },
     {
       "path": "templates/film.js",
@@ -152,9 +178,29 @@
       "sha256": "4372f40f65a6fab1dfc03c52eeeefd6bd95716f1ead14329a35392ad401121cb"
     },
     {
+      "path": "tools/story-score.sh",
+      "bytes": 3325,
+      "sha256": "7e05e8b4c767d902bec679ef1ed1cc6786ee8a3c148c7117a123d6423638a876"
+    },
+    {
       "path": "tools/vcheck.sh",
       "bytes": 3432,
       "sha256": "ffbcfbec593284c084713bf8d04e87cf281f9a1378e93b1f3d1b83598e40a3bb"
+    },
+    {
+      "path": "tools/words.mjs",
+      "bytes": 1732,
+      "sha256": "afd60aa35b4041d4988ce97aec0eac56124eda970491ff84c313dd002069975a"
+    },
+    {
+      "path": "templates/story-v.js",
+      "bytes": 8959,
+      "sha256": "cacaf83ed37c69805dac74bd2ad3c72f170db02b1940341fe84da9926521b7a3"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 2105,
+      "sha256": "20cf19f42f801a9c0a991d84f67f3870a64af8acc979818e7de914aca1d8a385"
     }
   ]
 }

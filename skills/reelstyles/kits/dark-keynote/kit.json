@@ -28,23 +28,24 @@
   ],
   "example_video": "samples/dark-keynote-example.mp4",
   "read_first": [
-    "STYLE.md"
+    "STYLE.md",
+    "STORY.md"
   ],
   "files": [
     {
       "path": "EXAMPLES.md",
-      "bytes": 656,
-      "sha256": "a5355ac98a99a1b4fa7978d9d6840ea696f9d92737f44dcb6e1f676e11e1caf0"
+      "bytes": 1001,
+      "sha256": "da62741552613d920b2ae4262a11f3db000c910a26b059f3b1f8e06a9cae81ef"
     },
     {
       "path": "LESSONS.md",
-      "bytes": 325,
-      "sha256": "78b9d0012d93cf955ea33556047469fb1e20f377e0b5ff96fee5e88213c546a3"
+      "bytes": 540,
+      "sha256": "21b7d6e426b8a784d7126de8fa1978477c73da096730d8dcd379d6cdd15c575c"
     },
     {
       "path": "LICENSES/ASSETS.md",
-      "bytes": 922,
-      "sha256": "b4367529bd469f7eb203d36e24a85425d1c9b5c65504c637823e45191c99b855"
+      "bytes": 1340,
+      "sha256": "5dcf72dab9f29edfc7a7f45b9544a1c84a24d618db1db537bfd951d5e796c9ed"
     },
     {
       "path": "LICENSES/Inter-OFL.txt",
@@ -62,14 +63,34 @@
       "sha256": "14c9ff6f14bfb2391e74fedb01c256891d2a3bba1c2acf5789901bdf77e54e33"
     },
     {
+      "path": "STORY.md",
+      "bytes": 13232,
+      "sha256": "94da54acf0be349df27028c61ca8e2c7729d50d24a3e7e4bc6fbb153de07564a"
+    },
+    {
       "path": "STYLE.md",
-      "bytes": 6216,
-      "sha256": "79fdf7fb7dc5f0586aa229c4d42df19387ac44dbcd93896de0810bb4fde57c84"
+      "bytes": 7896,
+      "sha256": "2751e059f2f0c342a846179629f8a14b8ea0d490460dfc343cb27164c06e1e88"
+    },
+    {
+      "path": "audio/mix.wav",
+      "bytes": 6720078,
+      "sha256": "c3112393461f3ed9bc8815ef169528437b49933af18bcc1242b2d26a9c14ee14"
+    },
+    {
+      "path": "audio/words.json",
+      "bytes": 3248,
+      "sha256": "82556ff2d56fd30942a46ac69ac89e6f99a64effa3bdcf103d7c24d811cfdb76"
     },
     {
       "path": "characters/cast.js",
       "bytes": 11746,
       "sha256": "f894f7e9d4da27297dcbfa022b9848e2b31d4dc6240cd532bef9829d4b7b8fb4"
+    },
+    {
+      "path": "characters/people.js",
+      "bytes": 27976,
+      "sha256": "ffa27b6ddaa730e959df2de2be8b6e03e780afebcac66635995d4e42c189a2f8"
     },
     {
       "path": "engine/dk-v.css",
@@ -98,18 +119,23 @@
     },
     {
       "path": "engine/look.js",
-      "bytes": 7268,
-      "sha256": "a478fb2664430fad603bcbc887a26e171081d5b24953ab7d4c487874ff501954"
+      "bytes": 7707,
+      "sha256": "7bddf3844a2394919a7bc294e5b9f9c172f1562a807ccda6fe808634755e4a7d"
     },
     {
       "path": "engine/safe.js",
-      "bytes": 13895,
-      "sha256": "03bc189d1f122ef321a86916723668bdaad2478c979aff1fa55d12dffa681717"
+      "bytes": 17193,
+      "sha256": "cd6aba7ce1a495ffed367dab9c52d60aac8db8098eb1744d65fcedaf24e50724"
+    },
+    {
+      "path": "engine/story.js",
+      "bytes": 17077,
+      "sha256": "af2c0de0516c5fa30161a9c8f3257dd36f7d769bb54d4b3a202c82d16b455646"
     },
     {
       "path": "film.js",
-      "bytes": 8137,
-      "sha256": "44d5b0356c34e336eac5cb64e2a80f5d8171e15503826e18f17b4782ca4f3bf5"
+      "bytes": 8586,
+      "sha256": "70b74087f3ef4358cfc7ce23f7ec8c0c5424d8ab659343edec05e9cd89a1e54b"
     },
     {
       "path": "fonts/Inter-400.woff2",
@@ -153,13 +179,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 1779,
-      "sha256": "cffb1b003c97b23b20d82105b42aee261a57b1868b768a5cf4c5331df2b62470"
+      "bytes": 2229,
+      "sha256": "e7867450725138bb33090768dbd638c824921da3fc6b28cf81560ee7f3c08291"
     },
     {
       "path": "sets/places.js",
-      "bytes": 8364,
-      "sha256": "a9b5b1fef161d05a6901222bdd6c584cd33ad65336578a4d50e3e8bfba6673b8"
+      "bytes": 30557,
+      "sha256": "957c281bf5c744a589e61d8e82fece5351aa9436f4e338ebb666817026dc08d8"
     },
     {
       "path": "sets/props.js",
@@ -175,6 +201,16 @@
       "path": "templates/index.html",
       "bytes": 12238,
       "sha256": "726f7ef23c894ecaf9b73d22e42d7c10ee1049f1927a8b251aa934dcbd146f4b"
+    },
+    {
+      "path": "templates/story-v.js",
+      "bytes": 8586,
+      "sha256": "70b74087f3ef4358cfc7ce23f7ec8c0c5424d8ab659343edec05e9cd89a1e54b"
+    },
+    {
+      "path": "templates/story.html",
+      "bytes": 2096,
+      "sha256": "9e658c1a8e64a2bb783f7f5f34361b3c4eb88ad6f75ada4fa5220b2d46334c01"
     },
     {
       "path": "templates/vertical.html",

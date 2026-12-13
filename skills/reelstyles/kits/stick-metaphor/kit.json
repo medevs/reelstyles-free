@@ -78,8 +78,8 @@
     },
     {
       "path": "engine/safe.js",
-      "bytes": 13895,
-      "sha256": "03bc189d1f122ef321a86916723668bdaad2478c979aff1fa55d12dffa681717"
+      "bytes": 17193,
+      "sha256": "cd6aba7ce1a495ffed367dab9c52d60aac8db8098eb1744d65fcedaf24e50724"
     },
     {
       "path": "fonts/Inter-500.woff2",

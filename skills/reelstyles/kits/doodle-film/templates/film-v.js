@@ -1,6 +1,6 @@
 // =====================================================================
 //  templates/film-v.js: the vertical 9:16 (1080x1920) twin of film.js: "Pip and the small spark", 8 s, composed for a tall frame.
-//  Copy it as film.js next to vertical.html. Camera zoom 2.45-2.75 on the wides (Pip whole, ~45% of the frame, ground under his feet), one 3.2 close-up beat; the sky is stacked (sun, clouds, a spark
+//  Copy it as film.js next to vertical.html. Camera zoom 1.75-2.0 on the wides (Pip whole, about 35-42% of the frame, the meadow around him, owner 12-11 'show more'), one slow push to 2.3 on the last beat; the sky is stacked (sun, clouds, a spark
 //  that falls the whole height of the frame, doodles that rise in a column). Safe area: text and faces inside x 90-940, y 250-1470.
 //  Beats of the score (audio/score.wav): whoosh 2.9 · landing pop 3.9 · pick-up chime 4.9 · swell 5.6 (footsteps after 8 s are cut).
 // =====================================================================
@@ -41,7 +41,7 @@ shot(0, 2.8, () => {
   const px = lerp(620, 1240, TT / 2.8);
   pip({ x: px, y: gy(px) + 10, s: 1, face: 1, ph: TT * 9, armL: Math.sin(TT * 9) * 0.5, armR: -Math.sin(TT * 9) * 0.5, look: [0.5, -0.2] });
   say('Pip & the small spark', { size: 100, pop: EZ.back(seg(TT, 0.15, 0.7)), rot: -0.02, maxW: 560 });   // vertical: lands above his head by itself (engine/safe.js)
-}, 'meadow walk', (t) => { const z = lerp(2.45, 2.6, EZ.io(seg(t, 0, 2.8))), px = lerp(620, 1240, t / 2.8); return [px + 30, camY(gy(px) + 10, z), z]; });
+}, 'meadow walk', (t) => { const z = lerp(1.75, 1.9, EZ.io(seg(t, 0, 2.8))), px = lerp(620, 1240, t / 2.8); return [px + 30, camY(gy(px) + 10, z), z]; });
 
 // 2. MEDIUM-TALL (2.8 - 5.4 s): a spark falls the full height of the frame, Pip startles, crouches, picks it up
 const P2 = { x: 1300 };
@@ -61,9 +61,9 @@ shot(2.8, 5.4, () => {
     landed ? dropSpark() : unmeasured(dropSpark);   // while it falls it enters through the top edge on purpose
   }
   if (tt > 1.0 && tt < 2.0) say('whoa!', { size: 130, pop: EZ.back(seg(tt, 1.0, 1.25)), rot: 0.05, maxW: 400 });
-}, 'the spark lands', (t) => { const z = lerp(2.55, 2.75, EZ.io(seg(t, 2.8, 5.4))); return [lerp(1330, 1340, seg(t, 2.8, 5.4)), camY(gy(1300) + 10, z), z, lerp(-0.04, 0.02, seg(t, 2.8, 5.4))]; });
+}, 'the spark lands', (t) => { const z = lerp(1.85, 2.0, EZ.io(seg(t, 2.8, 5.4))); return [lerp(1330, 1340, seg(t, 2.8, 5.4)), camY(gy(1300) + 10, z), z, lerp(-0.04, 0.02, seg(t, 2.8, 5.4))]; });
 
-// 3. CLOSE-TALL (5.4 - 8 s, zoom 2.95: at 3.2 the scarf tail crossed the left edge, 11-09): the spark hums; hearts, notes and swirls rise out of it in a column up the frame
+// 3. PUSH-IN (5.4 - 8 s, zoom 2.0 → 2.3, feet on the ground: 12-11 the old 2.95 close-up broke the 70%-wide rule; at 3.2 the scarf crossed the left edge, 11-09): the spark hums; hearts, notes and swirls rise out of it in a column up the frame
 const P3 = { x: 1300 };
 shot(5.4, DUR, () => {
   sceneryV(PAL.lilac, 1, 0, [[1080, 1.3, PAL.teal], [1900, 1.3, PAL.mint]]); const g = gy(P3.x), tt = TT - 5.4, rise = EZ.o3(seg(tt, 0, 0.5));
@@ -82,7 +82,7 @@ shot(5.4, DUR, () => {
   });
   if (tt < 1.9) say('a small idea hums', { size: 100, pop: EZ.back(seg(tt, 0.85, 1.15)), maxW: 640 });
   else say('keep it.', { size: 130, color: PAL.glow, plate: PAL.night, pop: EZ.back(seg(tt, 1.9, 2.2)), rot: 0.02, maxW: 640 });
-}, 'it hums', (t) => { const z = lerp(2.95, 3.05, EZ.io(seg(t, 5.4, DUR))); return [lerp(1335, 1345, seg(t, 5.4, DUR)), gy(1300) - 225, z]; });
+}, 'it hums', (t) => { const z = lerp(2.0, 2.3, EZ.io(seg(t, 5.4, DUR))); return [lerp(1335, 1345, seg(t, 5.4, DUR)), camY(gy(1300) + 10, z, 1680), z]; });
 
 // scribble wipe over each cut: a fat marker zig-zags down the tall frame (more rows than in 16:9) and sweeps off
 function wipe(tc, d, c) {

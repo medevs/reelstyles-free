@@ -13,7 +13,8 @@
 const FLOOR = 860;
 const flatFloor = (y = FLOOR) => () => y;
 const _bg = (fn) => unmeasured(fn);
-const _keep = (x, hero, d = 260) => hero == null || Math.abs(x - hero) > d;
+var NEAR_KEEP = [];   // engine/story.js: x of every cast member this frame, so a near-foreground plant never hides one (12-13: Dot behind a leaf)
+const _keep = (x, hero, d = 260) => (hero == null || Math.abs(x - hero) > d) && NEAR_KEEP.every((k) => Math.abs(x - k) > d * 0.8);
 
 // ---- props (each one reads at a glance: bold outline, one marker colour, a hatch)
 function windowP(x, y, w = 300, h = 340, o = {}) {
@@ -27,7 +28,7 @@ function windowP(x, y, w = 300, h = 340, o = {}) {
   ink(r, { w: 8, seed: 32 }); ink([[x, y - h], [x, y]], { w: 6, seed: 33, dbl: false }); ink([[x - w / 2, y - h / 2], [x + w / 2, y - h / 2]], { w: 6, seed: 34, dbl: false });
   shape(rectP(x - w / 2 - 24, y - 4, w + 48, 22), { c: PAL.white, seed: 35, hatch: false, w: 5 });            // sill
   const sw = Math.sin(TT * 1.1) * 6;                                                                         // curtains breathe
-  [-1, 1].forEach((d, i) => shape(splineP([[x + d * (w / 2 + 10), y - h - 30], [x + d * (w / 2 - 40) + sw, y - h * 0.5], [x + d * (w / 2 - 20), y - 10], [x + d * (w / 2 + 40), y - 10], [x + d * (w / 2 + 44), y - h - 30], [x + d * (w / 2 + 10), y - h - 30]], 5), { c: PAL.lilac, seed: 36 + i, hc: PAL.night, w: 5 }));
+  [-1, 1].forEach((d, i) => shape(splineP([[x + d * (w / 2 + 10), y - h - 30], [x + d * (w / 2 - 40) + sw, y - h * 0.5], [x + d * (w / 2 - 20), y - 10], [x + d * (w / 2 + 40), y - 10], [x + d * (w / 2 + 44), y - h - 30], [x + d * (w / 2 + 10), y - h - 30]], 5), { c: PAL.mint, seed: 36 + i, hc: PAL.teal, w: 5 }));
   ink([[x - w / 2 - 70, y - h - 34], [x + w / 2 + 70, y - h - 34]], { w: 9, seed: 39, dbl: false });
 }
 function shelf(x, y, w = 280) {
