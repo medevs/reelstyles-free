@@ -10,11 +10,7 @@ Free styles include dark keynote, whiteboard explainer, doodle film, kinetic typ
 
 The starter files are Markdown pages that hold the code in fenced blocks. The skill tells your agent to write them out into your project folder before it builds a film.
 
-This plugin edition holds only text, JSON and image files. The helper engine code of each kit and the fonts are not included. The style guides name every helper function, so your agent writes the few it needs as small plain functions.
-
-## Install in Claude Code
-
-Run `/plugin marketplace add reelstyles/reelstyles-free`, then `/plugin install reelstyles-free@reelstyles-free`. Then ask for "a 20 s video about coffee in the whiteboard style".
+This plugin edition holds only text and JSON files. Its starter files are for 9:16 Shorts; for 16:9 your agent lays the same shots out wide. The helper engine code of each kit and the fonts are not included. The style guides name every helper function, so your agent writes the few it needs as small plain functions.
 
 ## What you need
 

@@ -2,45 +2,10 @@
 
 Write these files into the film folder in the user's project, from this page, before you build a film.
 
-16:9: write `index.html` and `film.js`. 9:16: write `vertical.html` as `index.html` and `film-v.js` as `film.js`.
+Write `vertical.html` as `index.html` and `film-v.js` as `film.js` (9:16). For 16:9, set the stage to 1920x1080 and lay each shot out wide as `STYLE.md` describes.
 
 They call helper functions that `STYLE.md` describes. Write the ones you need as small plain functions with the same names and arguments.
 Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. The kind `'focus'` marks the main object of a shot.
-
-### `templates/index.html`
-
-````html
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>stick metaphor Short 16:9</title>
-  <!-- templates/index.html: 16:9 (1920 x 1080, 30 fps). Copy to the kit root, then edit film.js. -->
-  <link rel="stylesheet" href="fonts/fonts.css">
-  <style>
-    html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
-    #c { display: block; width: 1920px; height: 1080px; }
-  </style>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script>window.__timelines = window.__timelines || {};   // HyperFrames lint wants the registry declared in the page</script>
-</head>
-<body>
-  <!-- data-duration must equal the sum of the beats in film.js -->
-  <div id="root" data-composition-id="main" data-start="0" data-duration="28" data-width="1920" data-height="1080">
-    <canvas id="c" width="1920" height="1080"></canvas>
-    <!-- sound: add an <audio> clip here, see RENDER.md -->
-  </div>
-  <script src="engine/runtime.js"></script>
-  <script src="engine/look.js"></script>   <!-- the cinematic layer: grades, light, depth, air, grain, captions, camera moves -->
-  <script src="engine/safe.js"></script>   <!-- layout QA (tools/layout-check.mjs runs it before every render) -->
-  <script src="characters/stick.js"></script>
-  <script src="sets/props.js"></script>
-  <script src="sets/scenes.js"></script>
-  <script src="sets/metaphors.js"></script>
-  <script src="film.js"></script>
-</body>
-</html>
-````
 
 ### `templates/vertical.html`
 
@@ -76,33 +41,6 @@ Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. T
   <script src="film.js"></script>
 </body>
 </html>
-````
-
-### `templates/film.js`
-
-````js
-// templates/film.js: the sample Short (each beat on the default lit stage, engine/look.js: a grade per beat, a camera move) (28 s, seven beats of 4 s). Shared by index.html (16:9) and vertical.html (9:16).
-// Edit the words in A / the opts below, reorder or swap beats, keep: total = sum of beat lengths = data-duration in the html.
-const A = { left: 'HARD WAY', right: 'SMART WAY' };
-const Q = ['IS THE SMART WAY', 'JUST THE EASY ONE', '?'];
-const still = (o) => (L, d) => M.split(L - d, d, o);       // end beat = beat one's scene, played on, so t = end loops into t = 0
-
-// 1 hard vs smart: cold open, labels already up, no pop, wheels are the only yellow
-beat(4, (L, d) => M.split(L, d, A), { pop: false, grade: 'night' });
-// 2 growth row
-beat(4, (L, d) => M.grow(L, d, { labels: ['TODAY', '1 MONTH', '1 YEAR'] }), { grade: 'cold', cam: CAMS.crane(520, 480, 1.02) });
-// 3 stairs vs slope
-beat(4, (L, d) => M.stairs(L, d, { a: 'STAIRS', b: 'SLOPE' }), { grade: 'night', cam: CAMS.pan(470, 530, 1.02, 500) });
-// 4 drop what weighs
-beat(4, (L, d) => M.drop(L, d, { words: ['PAST', 'DOUBT', 'NOISE'], goal: 'GOAL' }), { grade: 'dusk', cam: CAMS.push(1.0, 1.06, 500, 510) });
-// 5 force vs door
-beat(4, (L, d) => M.door(L, d, { force: 'FORCE IT', find: 'FIND THE DOOR' }), { grade: 'dawn', cam: CAMS.drift(1.03) });
-// 6 domino
-beat(4, (L, d) => M.domino(L, d, { tip: 'START SMALL' }), { grade: 'gold', cam: (L, d) => ({ z: 1 + 0.05 * EZ.io(L / d), x: 500 + 70 * EZ.io(L / d) }) });
-// 7 reversal question over the looping scene; the push pulls back to 1.0 so the last frame equals frame one
-beat(4, still({ ...A, question: Q }), { pop: false, grade: 'night', cam: (L, d) => ({ z: 1 + 0.045 * (1 - EZ.io(L / d)), x: 490 + 20 * (1 - EZ.io(L / d)) }) });
-
-mountFilm(28);
 ````
 
 ### `templates/film-v.js`

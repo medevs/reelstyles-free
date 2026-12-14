@@ -2,44 +2,10 @@
 
 Write these files into the film folder in the user's project, from this page, before you build a film.
 
-16:9: write `index.html` and `film.js`. 9:16: write `vertical.html` as `index.html` and `film-v.js` as `film.js`.
+Write `vertical.html` as `index.html` and `film-v.js` as `film.js` (9:16). For 16:9, set the stage to 1920x1080 and lay each shot out wide as `STYLE.md` describes.
 
 They call helper functions that `STYLE.md` describes. Write the ones you need as small plain functions with the same names and arguments.
 Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. The kind `'focus'` marks the main object of a shot.
-
-### `templates/index.html`
-
-````html
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>chat text story (16:9)</title>
-  <!-- templates/index.html: 12 s chat story, 1920x1080. For vertical use templates/vertical.html (same film.js). -->
-  <link rel="stylesheet" href="fonts/fonts.css">
-  <style>
-    html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0B0D18; }
-    #c { display: block; width: 1920px; height: 1080px; }
-  </style>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script>window.__timelines = window.__timelines || {};</script>
-</head>
-<body>
-  <!-- data-duration must equal STORY.dur in film.js -->
-  <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
-    <canvas id="c" width="1920" height="1080"></canvas>
-    <!-- sound: add an <audio> clip here, see RENDER.md -->
-  </div>
-  <script src="engine/runtime.js"></script>
-  <script src="engine/safe.js"></script>   <!-- layout guard: the phone and props whole inside the frame (tools/layout-check.mjs) -->
-  <script src="engine/look.js"></script>
-  <script src="sets/props.js"></script>
-  <script src="sets/scenes.js"></script>
-  <script src="engine/chat.js"></script>
-  <script src="film.js"></script>
-</body>
-</html>
-````
 
 ### `templates/vertical.html`
 
@@ -73,47 +39,6 @@ Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. T
   <script src="film.js"></script>
 </body>
 </html>
-````
-
-### `templates/film.js`
-
-````js
-// film.js: the story. Edit this file only; the engine does layout, motion, the set, the light and the card.
-//  history  messages already on screen at t=0 (no animation), { from: 'them'|'me', text, time }
-//  events   in time order. A message: { at, from, text | photo: 'door'|'window'|fn(c, w, h, t), time }
-//           'them' (and in the floating column also 'me' with typed: true) show three bouncing dots for `typing` s before `at`.
-//           `time` shows under the last bubble of a run; `read` = s until our ticks turn read (default 1.0).
-//           A reaction rides on a message:  react: { at, glyph: 'heart'|'bang'|'eyes'|'star' }
-//  shots    the camera: { t0, t1, scene: 'desk'|'bedside'|'kitchen', set: {...scene options}, grade, to, turn,
-//           cam: [[t, [x, y, zoom]], ...], float: 'r'|'l' (16:9) | 'b'|'t' (9:16) | 'none', phoneX, caption }
-//           A new shot is a cut. Same scene + set = the same place seen again. Every shot moves.
-//  cards    the twist: full-frame big type, { at, dur, lines: ['NOBODY', 'LOCKED IT.'], sub }. Last line gets the bar.
-//  dur      film length in seconds = the root data-duration.
-const STORY = {
-  dur: 12,
-  day: 'Today',
-  contact: { name: 'Juno', initial: 'J', color: '#FFC857' },
-  history: [
-    { from: 'them', text: 'see you at the studio at 9', time: '9:02' },
-    { from: 'me', text: 'ok. bringing the keys', time: '9:03' },
-  ],
-  events: [
-    { at: 1.0, from: 'them', text: 'did you lock the studio?', typing: 0.7, time: '11:47' },
-    { at: 2.4, from: 'me', text: 'yes. ten minutes ago', typed: true, typing: 0.9, time: '11:48' },
-    { at: 3.9, from: 'them', text: "i'm standing outside it right now", typing: 0.8 },
-    { at: 5.0, from: 'them', text: 'the door is open', typing: 0.6, time: '11:49', react: { at: 6.1, glyph: 'bang' } },
-    { at: 6.1, from: 'them', photo: 'door', typing: 0.0, time: '11:49' },
-    { at: 7.6, from: 'me', text: "i'm home. i never left the sofa", typed: true, typing: 1.0, time: '11:50' },
-  ],
-  shots: [
-    { t0: 0, t1: 2.3, scene: 'desk', grade: 'night', phoneX: -330, cam: [[0, [-260, 0, 1.0]], [2.3, [-300, -10, 1.06]]], float: 'r' },
-    { t0: 2.3, t1: 4.6, scene: 'desk', grade: 'night', phoneX: -330, cam: [[2.3, [-120, 20, 1.2]], [4.6, [-80, 10, 1.26]]], float: 'r' },
-    { t0: 4.6, t1: 7.0, scene: 'desk', grade: 'night', to: 'dread', phoneX: -330, cam: [[4.6, [-420, 0, 1.12]], [7.0, [-380, -10, 1.2]]], float: 'r' },
-    { t0: 7.0, t1: 9.4, scene: 'bedside', grade: 'dread', phoneX: -120, cam: [[7.0, [-60, 0, 1.0]], [9.4, [-40, -20, 1.07]]], float: 'r' },
-  ],
-  cards: [{ at: 9.4, dur: 2.6, lines: ['THEN WHO', 'TURNED THE', 'LIGHT ON?'], sub: 'Juno is typing…' }],
-};
-CHAT.mount(STORY);
 ````
 
 ### `templates/film-v.js`

@@ -11,7 +11,7 @@ Node.js >= 22, ffmpeg on the PATH. Chrome is downloaded by HyperFrames on first 
 
 Work in the kit folder (or a copy). Copy the template to the project root:
 
-Write `index.html` and `film.js` from `TEMPLATES.md`.
+Write `vertical.html` as `index.html` and `film-v.js` as `film.js` from `TEMPLATES.md` (9:16).
 
 Edit `film.js`: register shots with `shot(t0, t1, draw, cam)` so they tile 0..DUR; set `DUR` and `data-duration` in `index.html` to the same number. Helpers:
 `farPlate/midPlate/roadPlate(scroll)`, `signs()`, `rain()`, `ripples()`, `courierRide()`, `courierEyes()`, `fitText()`, `flash()`, `glitch()`, `sub()`. Edit `SIGNS` in `sets/city.js` for your sign words (generic words, short).
@@ -66,8 +66,7 @@ Add a clip inside the root element of `index.html`: `<audio id="mix" class="clip
 Compose it for 9:16 (see the Vertical section of `STYLE.md`); never render the 16:9 film into a tall frame.
 
 ```sh
-cp templates/vertical.html index.html
-cp templates/film-v.js film.js
+# index.html and film.js: the 9:16 starters from TEMPLATES.md
 npx -y hyperframes@0.8.96 lint .          # must be 0 errors
 npx -y hyperframes@0.8.96 snapshot . --at 0.5,2.8,4,5.2,6.5,7.8 --no-end -o snapshots
 nice -n 19 npx -y hyperframes@0.8.96 render . -o out.mp4 --quality standard --workers 2
@@ -79,15 +78,4 @@ bash tools/vcheck.sh out.mp4                  # must print "vcheck: pass": holds
 Edit `film.js` (the sample is 34 s; set `DUR` and `data-duration` to the same number). Look at the PNGs: text and faces inside x 90-940, y 250-1470, no black band at the bottom (check the camera limits), fix every freezedetect hit.
 
 
-## Story film (9:16, 30-60 s, STORY.md)
-
-```sh
-cp templates/story.html index.html
-cp templates/story-v.js film.js            # edit SHOT_LIST; data-duration = the sum of the dur values
-node tools/layout-check.mjs .              # must print nothing
-node tools/story-audio.mjs .               # audio/mix.wav: city-pop pad + rain + one effect per cut/act cue (add --voice audio/voice.wav)
-# put the <audio ... src="audio/mix.wav"> line it prints inside #root in index.html
-bash tools/render.sh                       # layout check, render, vcheck: "every check passed"
-ffmpeg -i out.mp4 -vf fps=1,scale=180:320,tile=9x4 -frames:v 1 sheet.jpg
-```
 

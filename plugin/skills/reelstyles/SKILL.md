@@ -1,13 +1,13 @@
 ---
 name: reelstyles
-description: "Make an animated video, or a researched episode from one topic sentence, in one of 10 finished visual styles (dark keynote, whiteboard, doodle film, kinetic type, stick-figure Short, countdown quiz, pop comic panels, mid-century cartoon, chat text story, 80s cel anime), animated in code and rendered with HyperFrames. Also adds animated graphics to the user's own talking-head footage. Use when the user asks for a video, a film, a Short, an explainer or a ReelStyles style."
+description: "Make an animated video, or a researched episode from one topic sentence, in one of 10 finished visual styles (dark keynote, whiteboard, doodle film, kinetic type, stick-figure Short, countdown quiz, pop comic panels, mid-century cartoon, chat text story, 80s cel anime), animated in code and rendered with HyperFrames. Use when the user asks for a video, a film, a Short, an explainer or a ReelStyles style."
 ---
 
 # ReelStyles
 
 All paths are relative to the folder this file is in.
 
-This plugin has no engine code and no fonts. Each kit has its style guide, rubric and starter files. You write out the starter files, then write the few helper functions the guide names.
+This plugin has no engine code and no fonts. Each kit has its style guide, rubric and 9:16 starter files. You write out the starter files, then write the few helper functions the guide names.
 
 ## Steps
 
@@ -23,13 +23,12 @@ This plugin has no engine code and no fonts. Each kit has its style guide, rubri
 ## Other modes
 
 - **Only a topic.** Follow `EPISODE.md`. It picks the style and format, researches, writes, voices, builds, checks and renders, with two stops for the user.
-- **The user's own footage.** Follow `EDIT.md`. It cuts retakes and pauses and adds graphics. Its starter files are in `EDIT-TEMPLATES.md` and its tools in `TOOLS.md`.
 
 ## Notes
 
 - A kit guide may name files under `engine/`, `characters/`, `sets/`, `tools/` or `fonts/`. Those are not in this plugin. Write the helper as a small plain function with the same name and arguments, or skip a machine check and do it by eye with `REVIEW.md`.
 - In this plugin the kind for the main object of a shot is `focus`. The guides call it the main-object kind.
-- Fonts: use the font names in the kit's `ASSETS.md`. If a font is missing, use a system font and tell the user. Install a font only with the user's yes.
+- Fonts: use the font names in the kit's `STYLE.md`. If a font is missing, use a system font and tell the user. Install a font only with the user's yes.
 
 ## Safety
 

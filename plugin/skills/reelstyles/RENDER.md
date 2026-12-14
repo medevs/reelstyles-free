@@ -1,6 +1,6 @@
 # Render guide (all ReelStyles kits)
 
-Every kit has its own `RENDER.md` with the exact files to edit; this is the shared part. Each kit folder is a self-contained HyperFrames project: copy `templates/index.html` (and `templates/film.js` where the kit has one) to the kit root, edit, look at stills, render.
+Every kit has its own `RENDER.md` with the exact files to edit; this is the shared part. Each kit folder is a self-contained HyperFrames project: write the kit's starter files from its `TEMPLATES.md` into the film folder, edit, look at stills, render.
 
 ## 0. Requirements (once)
 
@@ -76,5 +76,5 @@ Then add one audio clip inside the root element of `index.html` (its `data-durat
 
 - **Black or blank frames:** a JS error. `npx -y hyperframes@0.8.96 validate .` prints the console errors.
 - **Frames differ between renders, or jitter:** something uses `Math.random`, `Date` or `performance.now`. Every frame must be a pure function of the film time.
-- **Wrong font in stills:** the font did not load. Use the font names in the kit's ASSETS.md; with the user's yes, install them from their official source.
+- **Wrong font in stills:** the font did not load. Use the font names in the kit's `STYLE.md`; with the user's yes, install them from their official source.
 - **Render killed (out of memory):** use `--workers 1`.

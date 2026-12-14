@@ -2,44 +2,10 @@
 
 Write these files into the film folder in the user's project, from this page, before you build a film.
 
-16:9: write `index.html` and `film.js`. 9:16: write `vertical.html` as `index.html` and `film-v.js` as `film.js`.
+Write `vertical.html` as `index.html` and `film-v.js` as `film.js` (9:16). For 16:9, set the stage to 1920x1080 and lay each shot out wide as `STYLE.md` describes.
 
 They call helper functions that `STYLE.md` describes. Write the ones you need as small plain functions with the same names and arguments.
 Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. The kind `'focus'` marks the main object of a shot.
-
-### `templates/index.html`
-
-````html
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>countdown guessing quiz 16:9</title>
-  <!-- templates/index.html: 16:9 (1920 x 1080, 30 fps). Copy to the kit root (or vertical.html for 9:16), then edit film.js. -->
-  <link rel="stylesheet" href="fonts/fonts.css">
-  <style>
-    html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
-    #c { display: block; width: 1920px; height: 1080px; }
-  </style>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script>window.__timelines = window.__timelines || {};</script>
-</head>
-<body>
-  <!-- data-duration must equal the sum of the beats in film.js (4 x (1.3 + 5.1) = 25.6) -->
-  <div id="root" data-composition-id="main" data-start="0" data-duration="25.6" data-width="1920" data-height="1080">
-    <canvas id="c" width="1920" height="1080"></canvas>
-    <!-- sound: add an <audio> clip here, see RENDER.md -->
-  </div>
-  <script src="engine/runtime.js"></script>
-  <script src="sets/look.js"></script>
-  <script src="sets/items.js"></script>
-  <script src="sets/scenes.js"></script>
-  <script src="sets/stage.js"></script>
-  <script src="characters/cast.js"></script>
-  <script src="film.js"></script>
-</body>
-</html>
-````
 
 ### `templates/vertical.html`
 
@@ -72,25 +38,6 @@ Scripts under `engine/`, `characters/` or `sets/` are not part of this plugin. T
   <script src="film.js"></script>
 </body>
 </html>
-````
-
-### `templates/film.js`
-
-````js
-// templates/film.js: the sample film (about 25 s): four difficulty bands, one round each.
-// Edit: band order, items, prompts. Total = sum of beat lengths = data-duration in the html.
-const TOTAL = 4;
-const PLAN = [
-  { band: 'easy', item: 'apple', prompt: 'WHAT FRUIT IS IT?' },
-  { band: 'medium', item: 'elephant', prompt: 'WHICH ANIMAL?' },
-  { band: 'hard', item: 'pineapple', prompt: 'NAME THE SHADOW!' },
-  { band: 'impossible', item: 'sweden', prompt: 'WHICH FLAG?' },
-];
-PLAN.forEach((p, i) => {
-  beat(1.3, (L, d) => titleCard(L, d, { band: p.band, level: i + 1, sub: '3 SECONDS PER ROUND' }));
-  beat(ROUND_LEN, (L) => quizRound(L, { ...p, n: i + 1, score: i, total: TOTAL }));
-});
-mountFilm(PLAN.length * (1.3 + ROUND_LEN));
 ````
 
 ### `templates/film-v.js`
